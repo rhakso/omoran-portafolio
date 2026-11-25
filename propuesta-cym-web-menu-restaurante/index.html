@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Propuesta confidencial para C&amp;M: web con menú digital, reservaciones, pagos, cuponera y mesas para restaurante, cotizada por módulos en dos opciones técnicas.">
+<meta name="author" content="Oscar Morán">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://oscarmorantrejo.com/propuesta-cym-web-menu-restaurante/">
+<meta property="og:title" content="Propuesta C&amp;M — Web menú restaurante | Oscar Morán">
+<meta property="og:description" content="Propuesta confidencial para C&amp;M: web con menú digital, reservaciones, pagos, cuponera y mesas para restaurante, por módulos.">
+<meta property="og:url" content="https://oscarmorantrejo.com/propuesta-cym-web-menu-restaurante/">
+<meta property="og:type" content="website">
+<title>Propuesta C&amp;M &mdash; Web men&uacute; restaurante | Oscar Mor&aacute;n</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#e7e4f3;color:#475569;-webkit-font-smoothing:antialiased;}
+@page{size:Letter;margin:0;}
+.page{width:816px;min-height:1056px;margin:26px auto;background:#fff;box-shadow:0 10px 40px rgba(91,33,232,.16);position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column;}
+.page:last-child{page-break-after:auto;}
+@media print{ body{background:#fff;} .page{margin:0;box-shadow:none;} }
+@media (max-width:860px){
+  .page{width:100%;min-height:auto;margin:0;box-shadow:none;}
+  .phead,.pbody,.pfoot{padding-left:24px;padding-right:24px;}
+  .page[style*="padding:48px"] > div[style*="padding:0 56px"]{padding-left:24px!important;padding-right:24px!important;}
+  h1{font-size:clamp(32px,8vw,56px)!important;}
+  .two{grid-template-columns:1fr!important;}
+  .mfoot{flex-wrap:wrap;}
+}
+:root{--pp:#5B21E8;--pp2:#2563EB;--grn:#06FFA5;--ink:#0F0B2E;--body:#475569;--mut:#94A3B8;--line:#E5E7EB;}
+.gt{background:linear-gradient(135deg,#5B21E8,#2563EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.gx{background:linear-gradient(135deg,#A78BFA,#06FFA5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;}
+.dot{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(rgba(255,255,255,.8) 1px,transparent 1px);background-size:26px 26px;}
+.eyebrow{color:var(--pp);font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;}
+h1{font-weight:900;letter-spacing:-1.5px;color:#fff;}
+h2{font-size:30px;font-weight:900;color:var(--ink);letter-spacing:-.5px;}
+h3{font-size:18px;font-weight:800;color:var(--ink);}
+p{font-size:14.5px;line-height:1.65;}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:30px 56px 14px;border-bottom:2px solid var(--line);}
+.phead .r{font-size:12px;color:var(--mut);font-weight:600;}
+.pbody{padding:30px 56px;flex:1;}
+.pfoot{padding:14px 56px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11px;color:var(--mut);}
+table{width:100%;border-collapse:collapse;margin-top:6px;}
+th{background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:11px 14px;text-align:left;}
+td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top;line-height:1.5;}
+tr:nth-child(even) td{background:#FAFAFE;}
+.cardbox{border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px;}
+.chip-pp{color:var(--pp);background:rgba(91,33,232,.08);border:1px solid rgba(91,33,232,.18);}
+.chip-grn{color:#067a52;background:rgba(6,255,165,.16);border:1px solid rgba(6,179,123,.3);}
+.chip-amb{color:#92600a;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);}
+.chip-red{color:#9f1239;background:rgba(244,63,94,.10);border:1px solid rgba(244,63,94,.3);}
+.callout{border-left:3px solid var(--pp);background:#F7F6FF;border-radius:0 10px 10px 0;padding:14px 18px;}
+.callout p{font-size:13.5px;color:var(--ink);}
+/* Módulos */
+.mod{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 18px;background:#FAFAFE;border-bottom:1px solid var(--line);}
+.mhead h3{font-size:17px;}
+.mnum{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--pp);margin-bottom:2px;}
+.mbody{padding:12px 18px 4px;}
+.mbody > p{font-size:13.5px;line-height:1.55;margin-bottom:8px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.lbl{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:6px;}
+ul.l{list-style:none;}
+ul.l li{position:relative;padding-left:16px;font-size:12.8px;line-height:1.5;color:var(--body);margin-bottom:3px;}
+ul.l li::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--pp);}
+ul.l.need li::before{background:#F59E0B;}
+.mnote{font-size:12.5px;line-height:1.5;color:var(--ink);background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:7px 12px;margin:4px 0 10px;}
+.mfoot{display:flex;border-top:1px solid var(--line);}
+.mfoot > div{flex:1;padding:7px 18px;border-right:1px solid var(--line);}
+.mfoot > div:last-child{border-right:none;}
+.mfoot .k{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--mut);}
+.mfoot .v{font-size:16px;font-weight:900;color:var(--ink);margin-top:2px;}
+.mfoot .pz{font-size:11.5px;font-weight:700;margin-left:4px;}
+table.tight td{padding:8px 14px;}
+table.tight th{padding:9px 14px;}
+td.nw{white-space:nowrap;}
+</style></head><body>
+
+<!-- PORTADA -->
+<div class="page" style="background:linear-gradient(135deg,#0D0818,#1E0A3C,#0F0B2E);">
+  <div class="dot"></div>
+  <div class="blob" style="width:420px;height:420px;background:#5B21E8;top:-140px;right:-110px;opacity:.5;"></div>
+  <div class="blob" style="width:360px;height:360px;background:#2563EB;bottom:-140px;left:-110px;opacity:.4;"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:48px 56px 0;position:relative;z-index:1;">
+    <span style="font-weight:900;font-size:22px;letter-spacing:.5px;color:#fff;">OSCAR MOR&Aacute;N</span><span style="color:rgba(255,255,255,.5);font-size:12px;">Para: C&amp;M</span></div>
+  <div style="padding:0 56px;position:relative;z-index:1;margin:auto 0;">
+    <div style="display:inline-block;background:rgba(6,255,165,.12);border:1px solid rgba(6,255,165,.3);border-radius:999px;padding:9px 24px;margin-bottom:30px;">
+      <span style="color:#06FFA5;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">Propuesta técnica · Por módulos</span></div>
+    <h1 style="font-size:56px;line-height:1.05;">Web menú<br><span class="gx">para restaurante</span></h1>
+    <p style="font-size:20px;color:rgba(255,255,255,.6);margin-top:22px;max-width:620px;">Sitio, menú, reservaciones, pagos, cuponera y pedidos desde la mesa, cotizados por módulo en dos opciones técnicas.</p>
+    <div style="display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;">
+      <span style="border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 20px;color:rgba(255,255,255,.8);font-size:14px;">Para: C&amp;M</span>
+      <span style="border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 20px;color:rgba(255,255,255,.8);font-size:14px;">Fecha: 25 nov. 2026</span>
+      <span style="border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 20px;color:rgba(255,255,255,.8);font-size:14px;">Ref: WMR-01</span></div></div>
+  <div style="padding:0 56px 48px;position:relative;z-index:1;display:flex;justify-content:space-between;">
+    <span style="color:rgba(255,255,255,.4);font-size:13px;">oscarmorantrejo.com</span>
+    <span style="color:rgba(255,255,255,.3);font-size:13px;">Confidencial</span></div>
+</div>
+
+<!-- PÁGINA 2 — RESUMEN -->
+<div class="page">
+  <div class="phead"><span class="gt" style="font-weight:900;font-size:15px;letter-spacing:.5px;">OSCAR MOR&Aacute;N</span><span class="r">Propuesta · Web menú restaurante</span></div>
+  <div class="pbody">
+    <p class="eyebrow" style="margin-bottom:10px;">Resumen</p>
+    <h2 style="margin-bottom:10px;">Qué cubre esta propuesta</h2>
+    <p style="margin-bottom:12px;">El desarrollo de un <strong style="color:var(--ink);">sitio para el restaurante con menú digital</strong>, adaptable a computadora y celular y sin descargar ninguna app, más los módulos que pidieron. Cada módulo se puede contratar por separado. Para cada uno indico si es realizable, qué necesito de su parte y su costo y plazo en dos opciones técnicas (ver página 3).</p>
+    <table><thead><tr><th style="width:40%;">Módulo</th><th style="width:22%;">¿Realizable?</th><th style="width:38%;">Depende de</th></tr></thead>
+    <tbody>
+      <tr><td><strong>0 · Sitio base</strong></td><td><span class="chip chip-grn">Sí</span></td><td>Diseño base (el home), textos y fotos</td></tr>
+      <tr><td><strong>1 · Menú</strong></td><td><span class="chip chip-grn">Sí</span></td><td>Lista de productos con precios y variantes</td></tr>
+      <tr><td><strong>2 · Reservaciones</strong></td><td><span class="chip chip-grn">Sí</span></td><td>Reglas por área, horarios y capacidad</td></tr>
+      <tr><td><strong>3 · Integración con el sistema interno</strong></td><td><span class="chip chip-amb">Depende</span></td><td>Que el sistema tenga una API documentada</td></tr>
+      <tr><td><strong>4 · Pasarela de pago (BAC Compra Click)</strong></td><td><span class="chip chip-amb">Con condiciones</span></td><td>Compra Click activo y acceso técnico de BAC</td></tr>
+      <tr><td><strong>5 · Cuponera</strong></td><td><span class="chip chip-grn">Sí</span></td><td>Módulo 4 para vender los cupones en línea</td></tr>
+      <tr><td><strong>6 · Mesas y autoservicio</strong></td><td><span class="chip chip-amb">Con condiciones</span></td><td>Módulo 3 (o panel de pedidos) y módulo 4</td></tr>
+    </tbody></table>
+    <p class="eyebrow" style="margin:14px 0 8px;">Aparte</p>
+    <div class="cardbox"><p style="font-size:13.5px;"><strong>Landings</strong> para una promoción o campaña, con el diseño del sitio. Se cobran por cada una: <strong>$75</strong> (A) o <strong>$100</strong> (B). No entran en el total; con los módulos 0 a 6, la primera va incluida.</p></div>
+    <p class="eyebrow" style="margin:12px 0 6px;">No incluye</p>
+    <div class="cardbox">
+      <p style="font-size:13.5px;">Diseño base e identidad visual, campañas de anuncios (Ads), fotografía, redacción de textos, trámites con el banco y costos de terceros (hosting, dominio, comisiones de la pasarela). Los costos de terceros se detallan en la página de costos.</p>
+    </div>
+  </div><div class="pfoot"><span>Oscar Mor&aacute;n &middot; Propuesta web men&uacute;</span><span>2 · Confidencial</span></div>
+</div>
+
+<!-- PÁGINA 3 — DOS OPCIONES TÉCNICAS -->
+<div class="page">
+  <div class="phead"><span class="gt" style="font-weight:900;font-size:15px;letter-spacing:.5px;">OSCAR MOR&Aacute;N</span><span class="r">Propuesta · Web menú restaurante</span></div>
+  <div class="pbody">
+    <p class="eyebrow" style="margin-bottom:10px;">Opciones técnicas</p>
+    <h2 style="margin-bottom:14px;">Dos formas de construirlo</h2>
+    <p style="margin-bottom:14px;font-size:13.5px;">Las dos cubren los mismos módulos. Cambian en tiempo, costo y en cuánto se ajusta el panel a este restaurante.</p>
+    <div class="two" style="margin-bottom:14px;">
+      <div class="cardbox"><span class="chip chip-pp">Opción A</span><h3 style="margin:10px 0 4px;">WordPress + WooCommerce</h3><p style="font-size:13.5px;">Plataforma consolidada que ya trae panel, productos, pedidos, cupones y editor de contenido. Se personaliza para reservas por área, mesas e integraciones.</p></div>
+      <div class="cardbox"><span class="chip chip-grn">Opción B</span><h3 style="margin:10px 0 4px;">A la medida (Next.js)</h3><p style="font-size:13.5px;">Sitio y panel construidos desde cero solo para este restaurante, únicamente con las funciones que va a usar.</p></div>
+    </div>
+    <table class="tight"><thead><tr><th style="width:24%;">Aspecto</th><th style="width:38%;">A · WordPress + WooCommerce</th><th style="width:38%;">B · A la medida</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Tiempo y costo</strong></td><td>Menor: buena parte ya existe.</td><td>Mayor: todo se programa.</td></tr>
+      <tr><td><strong>Panel de administración</strong></td><td>Completo y probado, pero trae muchas opciones que no van a usar.</td><td>Solo lo que el restaurante necesita, más simple para el personal.</td></tr>
+      <tr><td><strong>Funciones poco comunes</strong> (reservas por área, mesas, cuponera)</td><td>Con plugins gratuitos o hechos a la medida, sin licencias de pago.</td><td>Programadas a la medida, con control total del flujo.</td></tr>
+      <tr><td><strong>Mantenimiento</strong></td><td>Actualizar WordPress y plugins.</td><td>Sin plugins de terceros. Cada función nueva requiere desarrollo.</td></tr>
+      <tr><td><strong>Hosting</strong></td><td>Hosting compartido o administrado, económico.</td><td>Servidor para Node.js, de costo algo mayor.</td></tr>
+      <tr><td><strong>SEO</strong></td><td colspan="2">Igual de sólido en las dos opciones.</td></tr>
+    </tbody></table>
+    <div class="callout" style="margin-top:14px;">
+      <p><strong>Cuándo conviene cada una:</strong> A, si se quiere salir antes y con menor inversión, aceptando un panel más genérico. B, si el restaurante va a crecer en funciones propias (más sucursales, más integraciones).</p>
+    </div>
+  </div><div class="pfoot"><span>Oscar Mor&aacute;n &middot; Propuesta web men&uacute;</span><span>3 · Confidencial</span></div>
+</div>
+
+<!-- PÁGINA 4 — MÓDULOS 0 Y 1 -->
+<div class="page">
+  <div class="phead"><span class="gt" style="font-weight:900;font-size:15px;letter-spacing:.5px;">OSCAR MOR&Aacute;N</span><span class="r">Propuesta · Web menú restaurante</span></div>
+  <div class="pbody">
+    <p class="eyebrow" style="margin-bottom:10px;">Módulos</p>
+    <h2 style="margin-bottom:14px;">Sitio base y menú</h2>
+
+    <div class="mod">
+      <div class="mhead"><div><p class="mnum">Módulo 0</p><h3>Sitio base</h3></div><span class="chip chip-grn">Realizable</span></div>
+      <div class="mbody">
+        <p>La parte informativa del sitio: cuenta la experiencia del lugar para que el restaurante aparezca en Google y en las respuestas de IA. Son <strong>solo tres páginas</strong>. El menú, las reservas y el registro de usuarios van en sus propios módulos; las landings, aparte.</p>
+        <div class="two">
+          <div><p class="lbl">Incluye</p><ul class="l">
+            <li><strong>Inicio:</strong> la experiencia del lugar y sus áreas.</li>
+            <li><strong>Ubicación:</strong> mapa, cómo llegar y horarios.</li>
+            <li><strong>Contacto:</strong> datos, redes y formulario.</li>
+            <li>Diseño adaptable a computadora y celular, y SEO técnico para Google.</li></ul></div>
+          <div><p class="lbl">Necesito de ustedes</p><ul class="l need">
+            <li>Diseño base del home, con el estilo que quiere el restaurante, y su logo, colores y tipografías.</li>
+            <li>Textos y fotos del lugar.</li>
+            <li>Dominio y accesos, si ya tienen sitio.</li></ul></div>
+        </div>
+      </div>
+      <div class="mfoot"><div><p class="k">Opción A</p><p class="v">$250</p></div><div><p class="k">Opción B</p><p class="v">$500</p></div><div><p class="k">Plazo A / B</p><p class="v">5–7 d / 2–3 sem</p></div></div>
+    </div>
+
+    <div class="mod">
+      <div class="mhead"><div><p class="mnum">Módulo 1</p><h3>Menú digital</h3></div><span class="chip chip-grn">Realizable</span></div>
+      <div class="mbody">
+        <p>Carta en línea para pedir, ya sea antes de llegar (con la reserva) o desde la mesa (módulo 6).</p>
+        <div class="two">
+          <div><p class="lbl">Incluye</p><ul class="l">
+            <li>Categorías y buscador.</li>
+            <li>Platillos con variantes (por ejemplo, tipo de pan), complementos y extras con precio.</li>
+            <li>Combos y banquetes.</li>
+            <li>Productos agotados: se marcan a mano o desde el sistema interno (módulo 3).</li>
+            <li>Carrito de pedido.</li>
+            <li>Carga de todos los productos desde su Excel.</li></ul></div>
+          <div><p class="lbl">Necesito de ustedes</p><ul class="l need">
+            <li>Lista de productos en Excel: precios, variantes, extras y fotos.</li>
+            <li>Reglas de los combos y banquetes.</li>
+            <li>Cuántos productos son en total.</li></ul></div>
+        </div>
+      </div>
+      <div class="mfoot"><div><p class="k">Opción A</p><p class="v">$350</p></div><div><p class="k">Opción B</p><p class="v">$750</p></div><div><p class="k">Plazo A / B</p><p class="v">7–10 d / 2–3 sem</p></div></div>
+    </div>
+  </div><div class="pfoot"><span>Oscar Mor&aacute;n &middot; Propuesta web men&uacute;</span><span>4 · Confidencial</span></div>
+</div>
+
+<!-- PÁGINA 5 — MÓDULOS 2 Y 3 -->
+<div class="page">
+  <div class="phead"><span class="gt" style="font-weight:900;font-size:15px;letter-spacing:.5px;">OSCAR MOR&Aacute;N</span><span class="r">Propuesta · Web menú restaurante</span></div>
+  <div class="pbody">
+    <p class="eyebrow" style="margin-bottom:10px;">Módulos</p>
+    <h2 style="margin-bottom:14px;">Reservaciones y sistema interno</h2>
+
+    <div class="mod">
+      <div class="mhead"><div><p class="mnum">Módulo 2</p><h3>Reservaciones por área</h3></div><span class="chip chip-grn">Realizable</span></div>
+      <div class="mbody">
+        <p>Como cualquier sistema de reservas: al elegir el número de personas, solo se muestran las áreas que lo admiten.</p>
+        <div class="two">
+          <div><p class="lbl">Incluye</p><ul class="l">
+            <li>Fecha, hora y personas (por ejemplo, general hasta 10 y VIP hasta 20).</li>
+            <li>Confirmación con código QR.</li>
+            <li>Registro e inicio de sesión de clientes.</li>
+            <li>Pedido adelantado y pagado (con el módulo 4).</li>
+            <li>Panel para ver, confirmar o cancelar reservas.</li></ul></div>
+          <div><p class="lbl">Necesito de ustedes</p><ul class="l need">
+            <li>Áreas y su capacidad mínima y máxima.</li>
+            <li>Horarios, turnos y duración de cada reserva.</li>
+            <li>Anticipo y política de cancelación.</li>
+            <li>Si la confirmación es automática o manual.</li></ul></div>
+        </div>
+      </div>
+      <div class="mfoot"><div><p class="k">Opción A</p><p class="v">$165</p></div><div><p class="k">Opción B</p><p class="v">$325</p></div><div><p class="k">Plazo A / B</p><p class="v">5–7 d / 2–3 sem</p></div></div>
+    </div>
+
+    <div class="mod">
+      <div class="mhead"><div><p class="mnum">Módulo 3</p><h3>Integración con el sistema interno</h3></div><span class="chip chip-amb">Depende del sistema</span></div>
+      <div class="mbody">
+        <p>Que cada pedido (ticket) y su pago lleguen al sistema del restaurante, y que el sitio sepa qué está agotado. Es la parte más compleja.</p>
+        <div class="two">
+          <div><p class="lbl">Incluye</p><ul class="l">
+            <li>Enviar pedidos y pagos al sistema interno.</li>
+            <li>Recibir el inventario, lo agotado y los precios (escenario 2).</li></ul></div>
+          <div><p class="lbl">Necesito de ustedes</p><ul class="l need">
+            <li>Nombre del sistema y de su proveedor.</li>
+            <li>Documentación de su API, o cómo recibe pedidos hoy.</li>
+            <li>Ambiente de pruebas y un contacto técnico del proveedor.</li></ul></div>
+        </div>
+        <p class="mnote"><strong>Según el sistema. 1:</strong> tiene conector o API documentada y solo se envían pedidos y pagos. <strong>2:</strong> además se recibe inventario, agotados y precios. <strong>3:</strong> sin API, los pedidos llegan a un panel del sitio. Si la API está incompleta, se confirma al revisarla.</p>
+      </div>
+      <div class="mfoot"><div><p class="k">1 · Envío simple</p><p class="v">A $200 · B $300</p></div><div><p class="k">2 · Sincronización</p><p class="v">A $600 · B $750</p></div><div><p class="k">3 · Sin API</p><p class="v">A $150 · B $250</p></div><div><p class="k">Plazo A / B</p><p class="v">2–3 / 2–4 sem</p></div></div>
+    </div>
+  </div><div class="pfoot"><span>Oscar Mor&aacute;n &middot; Propuesta web men&uacute;</span><span>5 · Confidencial</span></div>
+</div>
+
+<!-- PÁGINA 6 — MÓDULOS 4 Y 5 -->
+<div class="page">
+  <div class="phead"><span class="gt" style="font-weight:900;font-size:15px;letter-spacing:.5px;">OSCAR MOR&Aacute;N</span><span class="r">Propuesta · Web menú restaurante</span></div>
+  <div class="pbody">
+    <p class="eyebrow" style="margin-bottom:10px;">Módulos</p>
+    <h2 style="margin-bottom:10px;">Pagos y cuponera</h2>
+
+    <div class="mod">
+      <div class="mhead"><div><p class="mnum">Módulo 4</p><h3>Pasarela de pago · BAC Compra Click</h3></div><span class="chip chip-amb">Con condiciones</span></div>
+      <div class="mbody">
+        <p>Cobro con BAC Compra Click, el banco de su POS, para pedidos, anticipos y cupones.</p>
+        <div class="two">
+          <div><p class="lbl">Incluye</p><ul class="l">
+            <li>Cobro con Compra Click desde el sitio.</li>
+            <li>QR de pago para cobrar en caja.</li>
+            <li>Confirmación y comprobante para el cliente.</li>
+            <li>Registro del pago (y en el sistema, con el 3).</li>
+</ul></div>
+          <div><p class="lbl">Necesito de ustedes</p><ul class="l need">
+            <li>Compra Click activo, a nombre del restaurante.</li>
+            <li>Acceso técnico y credenciales de BAC.</li>
+            <li>Políticas de devolución que pide el banco.</li></ul></div>
+        </div>
+        <p class="mnote"><strong>Condición:</strong> para cobrar el monto exacto y saber cuándo se pagó, BAC debe dar acceso técnico a Compra Click. Si no lo da, el cliente paga con el enlace o QR de Compra Click y el pago se confirma en el panel.</p>
+      </div>
+      <div class="mfoot"><div><p class="k">Opción A</p><p class="v">$300</p></div><div><p class="k">Opción B</p><p class="v">$400</p></div><div><p class="k">Plazo A / B</p><p class="v">5–6 d / 1–2 sem</p></div></div>
+    </div>
+
+    <div class="mod">
+      <div class="mhead"><div><p class="mnum">Módulo 5</p><h3>Cuponera</h3></div><span class="chip chip-grn">Realizable</span></div>
+      <div class="mbody">
+        <p>Cupones que se compran por adelantado y se canjean en el lugar. El principal es un cupón de <strong>consumo mínimo con vigencia de 24 horas</strong>, para asegurar el consumo de la visita. No son saldo ni puntos.</p>
+        <div class="two">
+          <div><p class="lbl">Incluye</p><ul class="l">
+            <li>Cupones por monto o por producto, con código y QR únicos.</li>
+            <li>Compra en línea (requiere el módulo 4).</li>
+            <li>Canje en el lugar: se escanea y queda usado.</li></ul></div>
+          <div><p class="lbl">Necesito de ustedes</p><ul class="l need">
+            <li>Tipos de cupones y sus montos.</li>
+            <li>Vigencia de cada tipo, además del de 24 horas.</li>
+            <li>Si son transferibles, si se pueden usar en parte y la política de reembolso.</li></ul></div>
+        </div>
+        <p class="mnote"><strong>Tres caminos:</strong> <strong>A1</strong>, los cupones de WooCommerce más un plugin gratuito para venderlos: solo se configura. <strong>A2</strong>, un plugin a medida con reglas propias, vigencia exacta y canje con QR: hay que crearlo. <strong>B</strong>, a la medida en Next.js u otra tecnología.</p>
+      </div>
+      <div class="mfoot"><div><p class="k">A1 · Plugin configurado</p><p class="v">$40 <span class="pz">1 día</span></p></div><div><p class="k">A2 · Plugin a medida</p><p class="v">$120 <span class="pz">2–3 días</span></p></div><div><p class="k">Opción B</p><p class="v">$400 <span class="pz">1–2 semanas</span></p></div></div>
+    </div>
+  </div><div class="pfoot"><span>Oscar Mor&aacute;n &middot; Propuesta web men&uacute;</span><span>6 · Confidencial</span></div>
+</div>
+
+<!-- PÁGINA 7 — MÓDULO 6 + DEPENDENCIAS -->
+<div class="page">
+  <div class="phead"><span class="gt" style="font-weight:900;font-size:15px;letter-spacing:.5px;">OSCAR MOR&Aacute;N</span><span class="r">Propuesta · Web menú restaurante</span></div>
+  <div class="pbody">
+    <p class="eyebrow" style="margin-bottom:10px;">Módulos</p>
+    <h2 style="margin-bottom:14px;">Mesas y autoservicio</h2>
+
+    <div class="mod">
+      <div class="mhead"><div><p class="mnum">Módulo 6</p><h3>Identificador de mesas y pago desde la mesa</h3></div><span class="chip chip-amb">Con condiciones</span></div>
+      <div class="mbody">
+        <p>El cliente ya sentado escanea el QR de su mesa, ve el menú, pide y, si quiere, paga desde su celular.</p>
+        <div class="two">
+          <div><p class="lbl">Incluye</p><ul class="l">
+            <li>Un QR fijo por mesa, que identifica la mesa y el área.</li>
+            <li>Pedidos que llegan con el número de mesa.</li>
+            <li>Pago desde la mesa, opcional (requiere el módulo 4).</li>
+            <li>Generador de QR imprimibles por mesa.</li></ul></div>
+          <div><p class="lbl">Necesito de ustedes</p><ul class="l need">
+            <li>Número de mesas por área.</li>
+            <li>Cómo reciben hoy los pedidos la cocina y la caja.</li>
+            <li>Si en la mesa se pide iniciar sesión o se entra directo, sin registro.</li></ul></div>
+        </div>
+        <p class="mnote"><strong>Condición:</strong> para que el pedido llegue a cocina y caja hace falta el módulo 3 o, si no hay API, el panel de pedidos del sitio.</p>
+      </div>
+      <div class="mfoot"><div><p class="k">Opción A</p><p class="v">$155</p></div><div><p class="k">Opción B</p><p class="v">$310</p></div><div><p class="k">Plazo A / B</p><p class="v">3–5 d / 1–2 sem</p></div></div>
+    </div>
+
+    <p class="eyebrow" style="margin:8px 0 10px;">Cómo dependen unos de otros</p>
+    <table><thead><tr><th style="width:34%;">Módulo</th><th style="width:66%;">Necesita</th></tr></thead>
+    <tbody>
+      <tr><td>0 · Sitio base</td><td>Es la base de todos los demás.</td></tr>
+      <tr><td>2 · Reservaciones</td><td>Módulo 1 para dejar el pedido adelantado y módulo 4 para cobrarlo.</td></tr>
+      <tr><td>5 · Cuponera</td><td>Módulo 4 para venderlos en línea.</td></tr>
+      <tr><td>6 · Mesas</td><td>Módulo 1, módulo 3 (o el panel de pedidos) y módulo 4 para pagar en la mesa.</td></tr>
+    </tbody></table>
+  </div><div class="pfoot"><span>Oscar Mor&aacute;n &middot; Propuesta web men&uacute;</span><span>7 · Confidencial</span></div>
+</div>
+
+<!-- PÁGINA 8 — RESPONSABILIDADES -->
+<div class="page">
+  <div class="phead"><span class="gt" style="font-weight:900;font-size:15px;letter-spacing:.5px;">OSCAR MOR&Aacute;N</span><span class="r">Propuesta · Web menú restaurante</span></div>
+  <div class="pbody">
+    <p class="eyebrow" style="margin-bottom:10px;">Responsabilidades</p>
+    <h2 style="margin-bottom:14px;">Quién aporta qué</h2>
+    <table><thead><tr><th style="width:50%;">Ustedes y el restaurante</th><th style="width:50%;">Yo</th></tr></thead>
+    <tbody>
+      <tr><td>Diseño base (el home), con el estilo que quiere el restaurante</td><td>Diseñar y desarrollar todas las demás pantallas con ese estilo: menú, reserva, carrito, pago, cupones y panel</td></tr>
+      <tr><td>Textos, fotos y lista de productos con precios</td><td>Arquitectura y desarrollo en la opción elegida (A o B)</td></tr>
+      <tr><td>Reglas del negocio: áreas, horarios, cupones, anticipos y cancelaciones</td><td>Programar esas reglas en reservas, cuponera y pedidos</td></tr>
+      <tr><td>Documentación y acceso al sistema interno</td><td>Integración con el sistema interno, o el panel de pedidos alternativo</td></tr>
+      <tr><td>Compra Click activo y acceso técnico de BAC</td><td>Integración de la pasarela y pruebas de cobro</td></tr>
+      <tr><td>Dominio y contratación del hosting (o lo gestiono yo, a cuenta del proyecto)</td><td>Configuración del servidor, SSL, publicación y SEO técnico</td></tr>
+      <tr><td>Revisión y aprobación de cada entrega</td><td>Capacitación para usar el panel y soporte después de la entrega</td></tr>
+      <tr><td>Campañas de anuncios (Ads)</td><td>No incluidas en esta propuesta</td></tr>
+    </tbody></table>
+    <div class="callout" style="margin-top:22px;">
+      <p><strong>Cómo se trabaja el diseño:</strong> ustedes entregan el diseño base, por ejemplo el home, con el estilo que quiere el restaurante. A partir de ese diseño hago todo lo demás: primero menú y reserva para que lo aprueben, y después el resto con la misma línea, para que todo el sitio se vea coherente.</p>
+    </div>
+  </div><div class="pfoot"><span>Oscar Mor&aacute;n &middot; Propuesta web men&uacute;</span><span>8 · Confidencial</span></div>
+</div>
+
+<!-- PÁGINA 9 — COSTOS -->
+<div class="page">
+  <div class="phead"><span class="gt" style="font-weight:900;font-size:15px;letter-spacing:.5px;">OSCAR MOR&Aacute;N</span><span class="r">Propuesta · Web menú restaurante</span></div>
+  <div class="pbody">
+    <p class="eyebrow" style="margin-bottom:10px;">Costos</p>
+    <h2 style="margin-bottom:14px;">Resumen por módulo</h2>
+    <table class="tight"><thead><tr><th style="width:30%;">Módulo</th><th style="width:17.5%;">Opción A</th><th style="width:17.5%;">Opción B</th><th style="width:17.5%;">Plazo A</th><th style="width:17.5%;">Plazo B</th></tr></thead>
+    <tbody>
+      <tr><td>0 · Sitio base</td><td class="nw">$250</td><td class="nw">$500</td><td class="nw">5–7 días</td><td>2–3 semanas</td></tr>
+      <tr><td>1 · Menú</td><td class="nw">$350</td><td class="nw">$750</td><td class="nw">7–10 días</td><td>2–3 semanas</td></tr>
+      <tr><td>2 · Reservaciones</td><td class="nw">$165</td><td class="nw">$325</td><td class="nw">5–7 días</td><td>2–3 semanas</td></tr>
+      <tr><td>3 · Sistema interno (esc. 2)</td><td class="nw">$600</td><td class="nw">$750</td><td class="nw">2–3 semanas</td><td>2–4 semanas</td></tr>
+      <tr><td>4 · BAC Compra Click</td><td class="nw">$300</td><td class="nw">$400</td><td class="nw">5–6 días</td><td>1–2 semanas</td></tr>
+      <tr><td>5 · Cuponera (A1 / A2)</td><td class="nw">$40 / $120</td><td class="nw">$400</td><td class="nw">1 / 2–3 días</td><td>1–2 semanas</td></tr>
+      <tr><td>6 · Mesas y autoservicio</td><td class="nw">$155</td><td class="nw">$310</td><td class="nw">3–5 días</td><td>1–2 semanas</td></tr>
+      <tr><td><strong>Total (todos los módulos)</strong></td><td class="nw"><strong>Desde $1,860</strong></td><td class="nw"><strong>Desde $3,435</strong></td><td><strong>2 fases</strong></td><td><strong>3–4 meses</strong></td></tr>
+      <tr><td>Aparte · Landing (cada una)</td><td class="nw">$75</td><td class="nw">$100</td><td>1–2 días</td><td>1–2 días</td></tr>
+    </tbody></table>
+    <p style="font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5;">Montos finales en USD, sin IVA (no aplica): se facturan como servicios profesionales, con retención del 10 % de renta si corresponde. Son mi precio para ustedes; el precio al restaurante lo definen ustedes. El total usa el escenario 2 del módulo 3 (con envío simple baja a $200 / $300 y sin API a $150 / $250) y se confirma al revisar el sistema; por eso dice “desde”. En la cuponera, el total de A usa A1. Las landings no entran en el total. En A, la fase 1 se publica en dos entregas en unas 4 semanas y la fase 2 va después (ver plan de trabajo).</p>
+
+    <div class="callout" style="margin-top:10px;">
+      <p><strong>Incluido sin costo:</strong> al contratar el sitio base y el menú (módulos 0 y 1), el <strong>SEO on-page básico</strong>, valorado en $150. Al contratar todos los módulos (0 a 6), la <strong>primera landing</strong>.</p>
+    </div>
+    <p class="eyebrow" style="margin:12px 0 8px;">Costos de terceros (los paga el proyecto)</p>
+    <table class="tight"><thead><tr><th style="width:50%;">Concepto</th><th style="width:25%;">Opción A</th><th style="width:25%;">Opción B</th></tr></thead>
+    <tbody>
+      <tr><td>Hosting, dominio y mantenimiento</td><td colspan="2">Se cotizan aparte, cuando se elija la opción A o B</td></tr>
+            <tr><td>Comisiones de la pasarela</td><td colspan="2">Las cobra BAC al restaurante, según su contrato</td></tr>
+    </tbody></table>
+
+    <p class="eyebrow" style="margin:16px 0 8px;">Forma de pago</p>
+    <div class="cardbox"><p style="font-size:13.5px;">30 % al iniciar, 40 % al aprobar el diseño y 30 % al entregar, por cada módulo contratado. Las comisiones por enviar el dinero corren por cuenta del cliente.</p></div>
+  </div><div class="pfoot"><span>Oscar Mor&aacute;n &middot; Propuesta web men&uacute;</span><span>9 · Confidencial</span></div>
+</div>
+
+<!-- PÁGINA 10 — PLAN + CONDICIONES + FIRMA -->
+<div class="page">
+  <div class="phead"><span class="gt" style="font-weight:900;font-size:15px;letter-spacing:.5px;">OSCAR MOR&Aacute;N</span><span class="r">Propuesta · Web menú restaurante</span></div>
+  <div class="pbody">
+    <p class="eyebrow" style="margin-bottom:10px;">Plan de trabajo</p>
+    <h2 style="margin-bottom:14px;">Dos fases: lo principal en diciembre</h2>
+    <table class="tight"><thead><tr><th style="width:22%;">Cuándo</th><th style="width:50%;">Qué se entrega</th><th style="width:28%;">Revisión</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><strong>Fase 1 · Lo principal</strong> (opción A)</td></tr>
+      <tr><td>Semana 1</td><td>A partir de su diseño del home: pantallas de menú y reserva</td><td>Aprobación del diseño</td></tr>
+      <tr><td>Semanas 2–3</td><td>Sitio base y menú (módulos 0 y 1)</td><td><strong>Primera publicación</strong> (fin de la semana 3)</td></tr>
+      <tr><td>Semanas 3–4</td><td>Reservaciones, cuponera y cobro con Compra Click por enlace o QR (módulos 2, 5 y 4)</td><td><strong>Segunda publicación</strong> (semana 4)</td></tr>
+      <tr><td colspan="3"><strong>Fase 2 · Integraciones</strong></td></tr>
+      <tr><td>2–3 semanas</td><td>Sistema interno y mesas (módulos 3 y 6). Compra Click integrado al sitio cuando BAC dé el acceso</td><td>Pruebas con el sistema del restaurante</td></tr>
+    </tbody></table>
+    <p style="font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5;"><strong>Si arranca a inicios de diciembre,</strong> la fase 1 se publica antes de Navidad y la fase 2 va en enero. Para lograrlo: el diseño del home al iniciar, el Excel del menú en la primera semana y revisiones en 24 a 48 horas. La fase 2 depende de terceros (el proveedor del sistema y BAC). La opción B no alcanza para diciembre.</p>
+
+    <p class="eyebrow" style="margin:24px 0 10px;">Condiciones</p>
+    <div class="cardbox">
+      <p style="margin-bottom:6px;font-size:13.5px;">1. Los plazos corren desde que recibo el diseño base y la información de cada módulo.</p>
+      <p style="margin-bottom:6px;font-size:13.5px;">2. Si una revisión tarda, el plazo se corre esos mismos días.</p>
+      <p style="margin-bottom:6px;font-size:13.5px;">3. Incluye 3 rondas de cambios menores por entrega. Las funciones nuevas se cotizan aparte.</p>
+      <p style="margin-bottom:6px;font-size:13.5px;">4. Los trámites con el banco y con el proveedor del sistema interno no dependen de mí.</p>
+      <p style="margin-bottom:6px;font-size:13.5px;">5. Por los tiempos, lo desarrollo con mi hermano, a cuyo nombre va la factura por servicios profesionales. Yo estoy a cargo y soy su contacto. ¿Ustedes son agentes de retención de renta?</p>
+      <p style="font-size:13.5px;">6. Esta propuesta es válida por 15 días.</p>
+    </div>
+
+    <div class="callout" style="margin-top:12px;">
+      <p><strong>Siguiente paso:</strong> esta propuesta es la base para su oferta al restaurante. Si el restaurante los elige, me confirman qué opción y qué módulos aprobó, y preparo el documento de trabajo con fechas, pagos y condiciones finales.</p>
+    </div>
+    <p style="font-size:13px;color:var(--mut);margin-top:12px;">Oscar Mor&aacute;n &middot; Desarrollador y encargado del proyecto &middot; hola@oscarmorantrejo.com &middot; oscarmorantrejo.com</p>
+  </div>
+  <div class="pfoot"><span>oscarmorantrejo.com &middot; hola@oscarmorantrejo.com</span><span>10 · Confidencial</span></div>
+</div>
+</body></html>
