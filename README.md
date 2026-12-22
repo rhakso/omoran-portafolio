@@ -12,7 +12,7 @@ Mi portafolio personal
 ## Documentos de clientes
 
 - Las propuestas, reportes y planes para clientes llevan `noindex, nofollow` y no se enlazan desde el portafolio.
-- Un cliente con documentos recurrentes tiene su carpeta: `/<cliente>/` es un índice y cada documento va en una subcarpeta con su tipo y periodo. Ejemplo: `espeled/` → `espeled/reporte-abr-2026/` y `espeled/plan-dic-2026-ene-2027/`. Al agregar un documento, sumarlo al índice del cliente.
+- Un cliente con documentos recurrentes tiene su carpeta: `/<cliente>/` es un índice y cada documento va en una subcarpeta con su tipo y periodo. Ejemplo: `clientes/espeled/` → `clientes/espeled/reporte-abr-2026/` y `clientes/espeled/plan-dic-2026-ene-2027/`. Al agregar un documento, sumarlo al índice del cliente.
 
 ## Redirecciones
 

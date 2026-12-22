@@ -1,8 +1,12 @@
 # Grupo Hazerta: propuesta organizada por cliente (2026-12-21).
 
-
-# Espeled: sus documentos se movieron a /espeled/ el 2026-12-09.
+# Espeled: sus documentos se movieron el 2026-12-09.
 # Joel ya tenía el enlace viejo del reporte, así que no se debe borrar.
-/reporte-espeled /espeled/reporte-abr-2026/ 301
-/reporte-espeled/ /espeled/reporte-abr-2026/ 301
-/reporte-espeled/* /espeled/reporte-abr-2026/:splat 301
+/reporte-espeled /clientes/espeled/reporte-abr-2026/ 301
+/reporte-espeled/ /clientes/espeled/reporte-abr-2026/ 301
+/reporte-espeled/* /clientes/espeled/reporte-abr-2026/:splat 301
+
+# Espeled: los documentos de clientes pasaron a /clientes/ el 2026-12-21.
+/espeled /clientes/espeled/ 301
+/espeled/ /clientes/espeled/ 301
+/espeled/* /clientes/espeled/:splat 301
