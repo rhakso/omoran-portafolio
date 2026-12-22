@@ -92,6 +92,26 @@ tr,.callout,.mod,.cardbox{break-inside:avoid;}
   td.nw,td.num{white-space:normal;}
   table.tight td,table.tight th{padding-left:6px;padding-right:6px;font-size:12px;}
 }
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 18px;}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+.kpi b{display:block;font-size:26px;font-weight:900;color:var(--night);letter-spacing:-1px;line-height:1.2;}
+.kpi span{font-size:11.5px;line-height:1.35;display:block;}
+.fig{border:1px solid var(--line);border-radius:12px;padding:12px 16px 10px;margin-bottom:14px;}
+.fig h3{font-size:14px;margin-bottom:6px;}
+.fig svg{display:block;width:100%;height:auto;font-family:inherit;}
+.bars{margin:4px 0 6px;}
+.bar{display:grid;grid-template-columns:190px 1fr 58px;gap:10px;align-items:center;font-size:12.5px;color:var(--night);margin-bottom:7px;}
+.bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--purple);}
+.bar em{font-style:normal;font-weight:700;text-align:right;}
+.stack{display:flex;gap:2px;height:26px;margin:6px 0 8px;}
+.stack i{display:block;}
+.stack i:first-child{background:var(--purple);border-radius:6px 0 0 6px;}
+.stack i:last-child{background:var(--lilac);border-radius:0 6px 6px 0;}
+.st{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--purple);color:var(--purple);}
+.st.ok{background:var(--purple);color:#fff;}
+.st.no{border-style:dashed;}
+@media screen and (max-width:850px){.kpis{grid-template-columns:1fr 1fr;}.bar{grid-template-columns:110px 1fr 50px;}}
 </style></head><body>
 
 <section class="page cover">
@@ -102,69 +122,72 @@ tr,.callout,.mod,.cardbox{break-inside:avoid;}
     <p>Cómo te encuentra la gente en Google, qué hace al llegar a tu sitio y qué conviene mejorar. Datos del 22 de septiembre al 20 de diciembre de 2026.</p>
     <div class="tags"><span>Para: Joel Rodríguez</span><span>Fuentes: Search Console y Analytics</span></div>
   </div>
-  <div class="cfoot"><span>Confidencial &middot; oscarmorantrejo.com</span><span>01 / 05</span></div>
+  <div class="cfoot"><span>Confidencial &middot; oscarmorantrejo.com</span><span>01 / 06</span></div>
 </section>
-
 <div class="page">
   <div class="phead"><span class="brand">OSCAR MOR&Aacute;N</span><span class="r">Reporte SEO · Espeled</span></div>
   <div class="pbody">
     <p class="eyebrow" style="margin-bottom:10px;">Resumen</p>
-    <h2 style="margin-bottom:12px;">Google te muestra mucho; falta que entren más</h2>
-    <p style="margin-bottom:12px;">En tres meses tu sitio apareció cerca de 88 mil veces en Google, y de cada mil veces entraron unas 4 personas. Ahí está la mayor oportunidad.</p>
-    <table class="tight"><thead><tr><th style="width:70%;">En Google (3 meses)</th><th class=num style="width:30%;">Dato</th></tr></thead><tbody><tr><td>Veces que apareció tu sitio</td><td class=num>87,900</td></tr><tr><td>Clics hacia tu sitio</td><td class=num>338</td></tr><tr><td>De cada 100 veces que apareces, entran</td><td class=num>0.4</td></tr><tr><td>Lugar promedio en que apareces (todos los países)</td><td class=num>4.4</td></tr><tr><td>Clics desde México</td><td class=num>288</td></tr></tbody></table>
-    <p class="eyebrow" style="margin:22px 0 8px;">En tu sitio (mismo periodo)</p>
-    <table class="tight"><thead><tr><th style="width:70%;">En Analytics</th><th class=num style="width:30%;">Dato</th></tr></thead><tbody><tr><td>Visitas</td><td class=num>1,047</td></tr><tr><td>Personas</td><td class=num>796</td></tr></tbody></table>
-    <p class="mnote" style="margin-top:12px;">Google también te muestra en sus respuestas con inteligencia artificial: 39,800 apariciones y 46 clics.</p>
+    <h2 style="margin-bottom:12px;">Apareces casi el doble; faltan los clics</h2>
+    <p style="margin-bottom:12px;">Desde noviembre Google te muestra casi el doble que en octubre, pero los clics no subieron. Ahí está la mayor oportunidad.</p>
+    <div class="kpis"><div class="kpi"><b>87,900</b><span>veces apareciste en Google</span></div><div class="kpi"><b>338</b><span>clics desde Google</span></div><div class="kpi"><b>1,047</b><span>visitas al sitio</span></div><div class="kpi"><b>796</b><span>personas</span></div></div>
+<div class="fig"><h3>Veces que apareciste en Google, por semana</h3><svg viewBox="0 0 660 186" role="img" aria-label="Veces que apareciste en Google, por semana: 28 sep 4,657, 5 oct 4,688, 12 oct 4,770, 19 oct 4,618, 26 oct 4,641, 2 nov 7,396, 9 nov 8,328, 16 nov 8,880, 23 nov 9,317, 30 nov 10,107, 7 dic 9,244, 14 dic 6,548"><line x1="0" y1="168" x2="660" y2="168" stroke="#DED9E7"/><path d="M10.5 168V102.9q0-4 4-4H40.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="27.5" y="93.9" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">4,657</text><text x="27.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">28 sep</text><path d="M65.5 168V102.4q0-4 4-4H95.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="82.5" y="93.4" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">4,688</text><text x="82.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">5 oct</text><path d="M120.5 168V101.2q0-4 4-4H150.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="137.5" y="92.2" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">4,770</text><text x="137.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">12 oct</text><path d="M175.5 168V103.5q0-4 4-4H205.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="192.5" y="94.5" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">4,618</text><text x="192.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">19 oct</text><path d="M230.5 168V103.1q0-4 4-4H260.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="247.5" y="94.1" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">4,641</text><text x="247.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">26 oct</text><path d="M285.5 168V62.2q0-4 4-4H315.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="302.5" y="53.2" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">7,396</text><text x="302.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">2 nov</text><path d="M340.5 168V48.4q0-4 4-4H370.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="357.5" y="39.4" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">8,328</text><text x="357.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">9 nov</text><path d="M395.5 168V40.2q0-4 4-4H425.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="412.5" y="31.2" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">8,880</text><text x="412.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">16 nov</text><path d="M450.5 168V33.7q0-4 4-4H480.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="467.5" y="24.7" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">9,317</text><text x="467.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">23 nov</text><path d="M505.5 168V22.0q0-4 4-4H535.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="522.5" y="13.0" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">10,107</text><text x="522.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">30 nov</text><path d="M560.5 168V34.8q0-4 4-4H590.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="577.5" y="25.8" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">9,244</text><text x="577.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">7 dic</text><path d="M615.5 168V74.8q0-4 4-4H645.5q4 0 4 4V168Z" fill="#5B2DA5"/><text x="632.5" y="65.8" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">6,548</text><text x="632.5" y="182" text-anchor="middle" font-size="10.5" fill="#46505C">14 dic</text></svg></div>
+<div class="fig"><h3>Clics desde Google, por semana</h3><svg viewBox="0 0 660 126" role="img" aria-label="Clics desde Google, por semana: 28 sep 22, 5 oct 33, 12 oct 29, 19 oct 33, 26 oct 24, 2 nov 25, 9 nov 36, 16 nov 21, 23 nov 20, 30 nov 24, 7 dic 18, 14 dic 21"><line x1="0" y1="108" x2="660" y2="108" stroke="#DED9E7"/><path d="M10.5 108V57.0q0-4 4-4H40.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="27.5" y="48.0" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">22</text><text x="27.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">28 sep</text><path d="M65.5 108V29.5q0-4 4-4H95.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="82.5" y="20.5" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">33</text><text x="82.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">5 oct</text><path d="M120.5 108V39.5q0-4 4-4H150.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="137.5" y="30.5" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">29</text><text x="137.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">12 oct</text><path d="M175.5 108V29.5q0-4 4-4H205.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="192.5" y="20.5" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">33</text><text x="192.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">19 oct</text><path d="M230.5 108V52.0q0-4 4-4H260.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="247.5" y="43.0" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">24</text><text x="247.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">26 oct</text><path d="M285.5 108V49.5q0-4 4-4H315.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="302.5" y="40.5" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">25</text><text x="302.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">2 nov</text><path d="M340.5 108V22.0q0-4 4-4H370.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="357.5" y="13.0" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">36</text><text x="357.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">9 nov</text><path d="M395.5 108V59.5q0-4 4-4H425.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="412.5" y="50.5" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">21</text><text x="412.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">16 nov</text><path d="M450.5 108V62.0q0-4 4-4H480.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="467.5" y="53.0" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">20</text><text x="467.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">23 nov</text><path d="M505.5 108V52.0q0-4 4-4H535.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="522.5" y="43.0" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">24</text><text x="522.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">30 nov</text><path d="M560.5 108V67.0q0-4 4-4H590.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="577.5" y="58.0" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">18</text><text x="577.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">7 dic</text><path d="M615.5 108V59.5q0-4 4-4H645.5q4 0 4 4V108Z" fill="#8F62D9"/><text x="632.5" y="50.5" text-anchor="middle" font-size="11" font-weight="700" fill="#161D24">21</text><text x="632.5" y="122" text-anchor="middle" font-size="10.5" fill="#46505C">14 dic</text></svg></div>
+    <p class="mnote" style="margin-top:10px;">Cada columna es una semana completa, del 28 de septiembre al 20 de diciembre. Las cifras de arriba son del 22 de septiembre al 20 de diciembre. Además, Google te mostró 39,800 veces en sus respuestas con inteligencia artificial, con 46 clics.</p>
 
-  </div><div class="pfoot"><span>Confidencial &middot; oscarmorantrejo.com</span><span>02 / 05</span></div>
+  </div><div class="pfoot"><span>Confidencial &middot; oscarmorantrejo.com</span><span>02 / 06</span></div>
 </div>
 
 <div class="page">
   <div class="phead"><span class="brand">OSCAR MOR&Aacute;N</span><span class="r">Reporte SEO · Espeled</span></div>
   <div class="pbody">
     <p class="eyebrow" style="margin-bottom:10px;">Búsquedas</p>
-    <h2 style="margin-bottom:12px;">Qué busca la gente y a dónde llega</h2>
-    <table class="tight"><thead><tr><th style="width:60%;">Lo que escriben en Google</th><th class=num style="width:22%;">Apariciones</th><th class=num style="width:18%;">Clics</th></tr></thead><tbody><tr><td>espejo con luz led</td><td class=num>15,264</td><td class=num>4</td></tr><tr><td>espejo con luz</td><td class=num>7,825</td><td class=num>4</td></tr><tr><td>espejos con luz led</td><td class=num>7,198</td><td class=num>10</td></tr><tr><td>espejos con luz</td><td class=num>5,134</td><td class=num>8</td></tr><tr><td>espejos led</td><td class=num>3,224</td><td class=num>7</td></tr><tr><td>espeled</td><td class=num>119</td><td class=num>39</td></tr></tbody></table>
-    <p class="mnote" style="margin-top:12px;">Quien busca «espeled» ya te conoce y entra. El crecimiento está en quien busca un espejo con luz y todavía no sabe de ti.</p>
-    <p class="eyebrow" style="margin:22px 0 8px;">Páginas que reciben más clics</p>
-    <table class="tight"><thead><tr><th style="width:60%;">Página</th><th class=num style="width:22%;">Apariciones</th><th class=num style="width:18%;">Clics</th></tr></thead><tbody><tr><td>Portada</td><td class=num>54,401</td><td class=num>283</td></tr><tr><td>Artículo «Espejo normal vs espejo para baño»</td><td class=num>1,933</td><td class=num>13</td></tr><tr><td>Categoría de espejo de baño con luz LED</td><td class=num>15,539</td><td class=num>11</td></tr><tr><td>Espejos con luz en Guadalajara</td><td class=num>300</td><td class=num>7</td></tr><tr><td>Artículo «Llena tu baño de iluminación natural»</td><td class=num>26,069</td><td class=num>5</td></tr></tbody></table>
+    <h2 style="margin-bottom:12px;">Qué busca la gente que te ve</h2>
+    <p style="margin-bottom:10px;font-size:13.5px;">Veces que apareciste en cada búsqueda:</p>
+    <div class="bars"><div class="bar"><span>espejo con luz led</span><span><i style="width:100.0%"></i></span><em>15,116</em></div><div class="bar"><span>espejo con luz</span><span><i style="width:51.7%"></i></span><em>7,815</em></div><div class="bar"><span>espejos con luz led</span><span><i style="width:47.2%"></i></span><em>7,134</em></div><div class="bar"><span>espejos con luz</span><span><i style="width:33.7%"></i></span><em>5,090</em></div><div class="bar"><span>espejo led</span><span><i style="width:24.0%"></i></span><em>3,633</em></div><div class="bar"><span>espejos led</span><span><i style="width:21.2%"></i></span><em>3,209</em></div><div class="bar"><span>espejo de baño con luz</span><span><i style="width:20.9%"></i></span><em>3,161</em></div><div class="bar"><span>espejo para baño con luz</span><span><i style="width:13.2%"></i></span><em>1,992</em></div></div>
+    <table class="tight"><thead><tr><th style="width:55%;">Búsqueda</th><th class=num style="width:20%;">Clics</th><th class=num style="width:25%;">Lugar promedio</th></tr></thead><tbody><tr><td>espejo con luz led</td><td class=num>4</td><td class=num>3.9</td></tr><tr><td>espejo con luz</td><td class=num>4</td><td class=num>4.3</td></tr><tr><td>espejos con luz led</td><td class=num>10</td><td class=num>4.9</td></tr><tr><td>espejos con luz</td><td class=num>8</td><td class=num>4.1</td></tr><tr><td>espejo led</td><td class=num>2</td><td class=num>5.5</td></tr><tr><td>espejos led</td><td class=num>7</td><td class=num>4.9</td></tr><tr><td>espejo de baño con luz</td><td class=num>2</td><td class=num>3.2</td></tr><tr><td>espejo para baño con luz</td><td class=num>0</td><td class=num>1.3</td></tr><tr><td>espeled (tu marca)</td><td class=num>39</td><td class=num>4.8</td></tr></tbody></table>
+    <p class="mnote" style="margin-top:10px;">En promedio ya sales entre los primeros lugares (contando todos los países). Mejorar los títulos y descripciones ayuda a que más personas elijan tu resultado.</p>
 
-  </div><div class="pfoot"><span>Confidencial &middot; oscarmorantrejo.com</span><span>03 / 05</span></div>
+  </div><div class="pfoot"><span>Confidencial &middot; oscarmorantrejo.com</span><span>03 / 06</span></div>
 </div>
 
 <div class="page">
   <div class="phead"><span class="brand">OSCAR MOR&Aacute;N</span><span class="r">Reporte SEO · Espeled</span></div>
   <div class="pbody">
-    <p class="eyebrow" style="margin-bottom:10px;">Visitas y sitio</p>
-    <h2 style="margin-bottom:12px;">De dónde llegan y cómo está el sitio</h2>
-    <table class="tight"><thead><tr><th style="width:70%;">De dónde llegan las visitas</th><th class=num style="width:30%;">Visitas</th></tr></thead><tbody><tr><td>Buscadores como Google</td><td class=num>498</td></tr><tr><td>Escriben tu dirección o entran directo</td><td class=num>434</td></tr><tr><td>Asistentes de inteligencia artificial</td><td class=num>49</td></tr><tr><td>Enlaces en otros sitios</td><td class=num>38</td></tr><tr><td>Redes sociales</td><td class=num>26</td></tr><tr><td>Otros</td><td class=num>2</td></tr></tbody></table>
-    <p class="mnote" style="margin-top:12px;">Todavía no se mide cuántas visitas terminan en WhatsApp, en «Cotiza» o en el formulario. Es lo primero que conviene medir.</p>
-    <p class="eyebrow" style="margin:22px 0 8px;">Cómo está el sitio en Google</p>
-    <div class="cardbox"><ul class="l">
-      <li>Google muestra 31 páginas de tu sitio; otras 37 direcciones quedan fuera, casi todas técnicas.</li>
-      <li>Dos contenidos que sí interesan aún no aparecen: el artículo de beneficios y la guía de espejos de baño.</li>
-      <li>Hay 17 enlaces desde otros sitios, varios de revisores automáticos.</li>
-    </ul></div>
-    <p class="eyebrow" style="margin:22px 0 8px;">Ya hecho en diciembre</p>
-    <div class="cardbox"><ul class="l">
-      <li>Sitemap nuevo (el mapa del sitio) enviado a Google.</li>
-      <li>Páginas de rastreo de pedidos marcadas para que Google no las muestre.</li>
-      <li>Tema y plugins actualizados.</li>
-    </ul></div>
+    <p class="eyebrow" style="margin-bottom:10px;">Visitas</p>
+    <h2 style="margin-bottom:12px;">De dónde llegan y a qué página</h2>
+    <div class="bars"><div class="bar"><span>Buscadores como Google</span><span><i style="width:100.0%"></i></span><em>498</em></div><div class="bar"><span>Directo (tu dirección)</span><span><i style="width:87.1%"></i></span><em>434</em></div><div class="bar"><span>Asistentes de IA</span><span><i style="width:9.8%"></i></span><em>49</em></div><div class="bar"><span>Enlaces en otros sitios</span><span><i style="width:7.6%"></i></span><em>38</em></div><div class="bar"><span>Redes sociales</span><span><i style="width:5.2%"></i></span><em>26</em></div><div class="bar"><span>Otros</span><span><i style="width:0.4%"></i></span><em>2</em></div></div>
+    <p class="mnote" style="margin-top:10px;">Casi la mitad llega desde buscadores. Los asistentes de inteligencia artificial ya traen más visitas que las redes sociales.</p>
+    <p class="eyebrow" style="margin:20px 0 6px;">Páginas con más clics desde Google</p>
+    <table class="tight"><thead><tr><th style="width:60%;">Página</th><th class=num style="width:22%;">Apariciones</th><th class=num style="width:18%;">Clics</th></tr></thead><tbody><tr><td>Portada</td><td class=num>54,401</td><td class=num>283</td></tr><tr><td>Artículo «Espejo normal vs espejo para baño»</td><td class=num>1,933</td><td class=num>13</td></tr><tr><td>Categoría de espejo de baño con luz LED</td><td class=num>15,539</td><td class=num>11</td></tr><tr><td>Espejos con luz en Guadalajara</td><td class=num>300</td><td class=num>7</td></tr><tr><td>Artículo «Llena tu baño de iluminación natural»</td><td class=num>26,069</td><td class=num>5</td></tr></tbody></table>
+    <p class="mnote" style="margin-top:10px;">Todavía no se mide cuántas visitas terminan en WhatsApp, en «Cotiza» o en el formulario. Es lo primero que vamos a medir.</p>
 
-  </div><div class="pfoot"><span>Confidencial &middot; oscarmorantrejo.com</span><span>04 / 05</span></div>
+  </div><div class="pfoot"><span>Confidencial &middot; oscarmorantrejo.com</span><span>04 / 06</span></div>
+</div>
+
+<div class="page">
+  <div class="phead"><span class="brand">OSCAR MOR&Aacute;N</span><span class="r">Reporte SEO · Espeled</span></div>
+  <div class="pbody">
+    <p class="eyebrow" style="margin-bottom:10px;">Estado del sitio</p>
+    <h2 style="margin-bottom:12px;">Cómo está hoy, punto por punto</h2>
+    <div class="fig"><h3>Direcciones de tu sitio que Google conoce</h3><div class="stack"><i style="width:45.6%"></i><i style="width:54.4%"></i></div><p style="font-size:12.5px;"><strong>31</strong> aparecen en Google (morado) y <strong>37</strong> quedan fuera (lila), casi todas técnicas. Entre las que sí interesan están el artículo de beneficios y la guía de espejos de baño.</p></div>
+    <table class="tight"><thead><tr><th style="width:42%;">Punto</th><th style="width:18%;">Estado</th><th style="width:40%;">Detalle</th></tr></thead><tbody><tr><td>Medición de contactos</td><td><span class="st no">Falta</span></td><td>WhatsApp, «Cotiza» y formulario.</td></tr><tr><td>Texto de la portada</td><td><span class="st ">Por mejorar</span></td><td>Título, descripción y encabezado.</td></tr><tr><td>Página de Guadalajara</td><td><span class="st ">Por mejorar</span></td><td>Sin enlaces desde el resto del sitio.</td></tr><tr><td>Copia de la portada</td><td><span class="st ">Por mejorar</span></td><td>Compite con la original.</td></tr><tr><td>Títulos y descripciones</td><td><span class="st ">Por mejorar</span></td><td>28 títulos largos y 13 páginas sin descripción.</td></tr><tr><td>Sitemap (mapa del sitio)</td><td><span class="st ok">Hecho</span></td><td>Uno nuevo, enviado a Google.</td></tr><tr><td>Rastreo de pedidos</td><td><span class="st ok">Hecho</span></td><td>Marcado para no salir en Google.</td></tr><tr><td>Tema y plugins</td><td><span class="st ok">Hecho</span></td><td>Actualizados en diciembre.</td></tr><tr><td>Enlaces desde otros sitios</td><td><span class="st ">Por mejorar</span></td><td>17, varios de revisores automáticos.</td></tr><tr><td>Velocidad y celular</td><td><span class="st no">Sin medir</span></td><td>Se mide en el siguiente reporte.</td></tr></tbody></table>
+
+  </div><div class="pfoot"><span>Confidencial &middot; oscarmorantrejo.com</span><span>05 / 06</span></div>
 </div>
 
 <div class="page">
   <div class="phead"><span class="brand">OSCAR MOR&Aacute;N</span><span class="r">Reporte SEO · Espeled</span></div>
   <div class="pbody">
     <p class="eyebrow" style="margin-bottom:10px;">Lo que sigue</p>
-    <h2 style="margin-bottom:12px;">Lo que propongo mejorar</h2>
-    <table class="tight"><thead><tr><th style="width:40%;">Mejora</th><th style="width:60%;">Para qué</th></tr></thead><tbody><tr><td><strong>Medir los contactos</strong></td><td>Saber cuántos escriben por WhatsApp, piden cotización o envían el formulario.</td></tr><tr><td><strong>Título y descripción de la portada</strong></td><td>Es la página que más aparece: un texto más claro invita a entrar.</td></tr><tr><td><strong>Página de Guadalajara</strong></td><td>Enlazarla desde el resto del sitio y describir sus imágenes, para que Google le dé más peso.</td></tr><tr><td><strong>Portada repetida</strong></td><td>Ocultar de Google una copia que compite con la original.</td></tr><tr><td><strong>Contenidos que no aparecen</strong></td><td>Mejorar el artículo de beneficios y la guía de baño.</td></tr><tr><td><strong>Títulos de productos y páginas</strong></td><td>Acortar los largos y completar las descripciones que faltan.</td></tr></tbody></table>
-    <p class="mnote" style="margin-top:12px;">Además vienen los 2 artículos y los backlinks de tu <a href="/clientes/espeled/plan-dic-2026-ene-2027/">plan de trabajo</a>. Antes de hacer cualquier mejora con costo, te aviso.</p>
-    <div class="callout" style="margin-top:18px;"><p><strong>Cada mes</strong> te dejo en esta misma página el resumen SEO y el reporte de mantenimiento, para compararlos con este punto de partida.</p></div>
-    <p style="font-size:13px;margin-top:16px;">Oscar Mor&aacute;n &middot; hola@oscarmorantrejo.com &middot; WhatsApp +503 7025 4004 &middot; oscarmorantrejo.com</p>
+    <h2 style="margin-bottom:12px;">Qué vamos a mejorar y cómo lo comparamos</h2>
+    <table class="tight"><thead><tr><th style="width:62%;">Mejora</th><th style="width:20%;">Cuándo</th><th class=num style="width:18%;">Costo</th></tr></thead><tbody><tr><td><strong>Medir los contactos</strong> también en Analytics</td><td>21 – 23 dic.</td><td class=num>Sin costo</td></tr><tr><td><strong>Texto de la portada</strong>: título, descripción y encabezado</td><td>4 – 8 ene.</td><td class=num>Sin costo</td></tr><tr><td><strong>Portada repetida</strong>: ocultarla de Google</td><td>4 – 8 ene.</td><td class=num>Sin costo</td></tr><tr><td><strong>Página de Guadalajara</strong>: enlaces e imágenes</td><td>11 – 15 ene.</td><td class=num>Sin costo</td></tr><tr><td><strong>Contenidos que no aparecen</strong> y títulos largos</td><td>Después</td><td class=num>Te aviso</td></tr></tbody></table>
+    <p class="eyebrow" style="margin:22px 0 6px;">Punto de partida para comparar</p>
+    <table class="tight"><thead><tr><th style="width:70%;">Indicador</th><th class=num style="width:30%;">Hoy</th></tr></thead><tbody><tr><td>Clics desde Google (3 meses)</td><td class=num>338</td></tr><tr><td>De cada 100 apariciones, entran</td><td class=num>0.4</td></tr><tr><td>Visitas al sitio (3 meses)</td><td class=num>1,047</td></tr><tr><td>Páginas en Google</td><td class=num>31</td></tr><tr><td>Contactos por WhatsApp, «Cotiza» y formulario</td><td class=num>Sin medir</td></tr></tbody></table>
+    <p class="mnote" style="margin-top:10px;">El detalle del calendario y lo demás que incluye está en tu <a href="/clientes/espeled/plan-dic-2026-ene-2027/">plan de trabajo</a>. Google decide el orden de sus resultados: no se puede garantizar un lugar.</p>
+    <div class="callout" style="margin-top:16px;"><p><strong>Cada mes</strong> te dejo en tu página de documentos el resumen SEO y el reporte de mantenimiento.</p></div>
+    <p style="font-size:13px;margin-top:14px;">Oscar Mor&aacute;n &middot; hola@oscarmorantrejo.com &middot; WhatsApp +503 7025 4004 &middot; oscarmorantrejo.com</p>
 
-  </div><div class="pfoot"><span>Confidencial &middot; oscarmorantrejo.com</span><span>05 / 05</span></div>
+  </div><div class="pfoot"><span>Confidencial &middot; oscarmorantrejo.com</span><span>06 / 06</span></div>
 </div>
 </body></html>
