@@ -8,3 +8,12 @@ Mi portafolio personal
   Cubre `oscarmorantrejo.com`, `omoran-portafolio.pages.dev` y sus vistas previas `*.omoran-portafolio.pages.dev`.
   Además tiene `noindex` y está bloqueada en `robots.txt`.
 - Para dar acceso a alguien más, agregar su correo en esa política; no hace falta tocar el código.
+
+## Documentos de clientes
+
+- Las propuestas, reportes y planes para clientes llevan `noindex, nofollow` y no se enlazan desde el portafolio.
+- Un cliente con documentos recurrentes tiene su carpeta: `/<cliente>/` es un índice y cada documento va en una subcarpeta con su tipo y periodo. Ejemplo: `espeled/` → `espeled/reporte-abr-2026/` y `espeled/plan-dic-2026-ene-2027/`. Al agregar un documento, sumarlo al índice del cliente.
+
+## Redirecciones
+
+- `_redirects` (en la raíz) son redirecciones de Cloudflare Pages. Si se mueve una página que ya se envió a un cliente, agregar ahí un 301 del enlace viejo al nuevo y no borrarlo.
