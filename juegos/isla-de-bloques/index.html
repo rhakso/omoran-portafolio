@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Isla de Bloques: El Faro Perdido</title>
+<meta name="description" content="Minijuego: explora la isla, junta bloques y repara el faro.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='12' height='7' fill='%237ed957'/%3E%3Crect x='2' y='9' width='12' height='5' fill='%238a5a36'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#2b9fd9;color:#17324a;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:none}
+button:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{background:#fff8e6;border-bottom:4px solid #e8b64c;padding:6px 8px;padding-top:max(6px,env(safe-area-inset-top));z-index:2}
+.fila{display:flex;align-items:center;gap:6px;max-width:900px;margin:0 auto}
+#mision{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.25}
+.mini{background:#fff;border:2px solid #d9c38a;border-radius:10px;min-width:40px;height:40px;padding:0 8px;font-weight:800;font-size:15px}
+#inv{margin-top:6px;flex-wrap:wrap;justify-content:center}
+.slot{display:flex;align-items:center;gap:5px;background:#fff;border:3px solid #e6dcc0;border-radius:10px;padding:3px 8px;font-weight:800;font-size:15px;min-height:36px}
+.slot small{font-size:11px;font-weight:700}
+button.slot.sel{border-color:#ff7a1a;background:#fff1dd;box-shadow:0 0 0 2px #ff7a1a}
+.cubo{width:16px;height:16px;border-radius:3px;border-bottom:5px solid rgba(0,0,0,.28)}
+.madera{background:#c98a4b}.piedra{background:#9aa6b4}.cristal{background:#53e0f0}.luz{background:#ffe45c}.estrella{background:#ffc62e;border-radius:50%}
+[hidden]{display:none!important}
+#escena{flex:1;position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#aviso{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:max-content;max-width:94%;background:#17324af0;color:#fff;
+  padding:8px 14px;border-radius:12px;font-weight:700;font-size:14px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
+#aviso.ver{opacity:1}
+#controles{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#17618a;padding:8px 12px;
+  padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#cruz{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,52px);gap:4px}
+#cruz button{background:#fff;border-radius:12px;font-size:22px;font-weight:900;box-shadow:0 4px 0 #0d3f5c}
+#cruz button:active,#acciones button:active{transform:translateY(3px);box-shadow:none}
+#cruz [data-d=up]{grid-area:1/2}#cruz [data-d=left]{grid-area:2/1}#cruz [data-d=down]{grid-area:2/2}#cruz [data-d=right]{grid-area:2/3}
+#acciones{display:flex;flex-direction:column;gap:8px;flex:0 1 190px}
+#acciones button{height:52px;border-radius:14px;font-weight:900;font-size:17px;box-shadow:0 4px 0 #0d3f5c}
+#recoger{background:#ffd23f}#construir{background:#8ee36b}
+#teclas{display:none;color:#fff;font-size:13px;font-weight:600;line-height:1.6}
+kbd{background:#fff;color:#17324a;border-radius:4px;padding:0 5px;font:700 12px ui-monospace,monospace}
+@media (max-width:520px){
+  #inv{flex-wrap:nowrap;gap:4px}
+  .slot{flex:1;min-width:0;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;column-gap:5px;padding:2px}
+  .slot small{order:3;grid-column:1/-1;text-align:center;font-size:10px;line-height:1.1}
+  #mision{font-size:13px}
+}
+@media (pointer:fine) and (min-width:760px){
+  #cruz{display:none}
+  #teclas{display:block}
+  #controles{justify-content:center;gap:30px}
+  #acciones{flex-direction:row;flex:0 0 380px}
+  #acciones button{flex:1}
+}
+@media (orientation:landscape) and (max-height:520px){
+  header{display:flex;gap:8px;align-items:center;padding-block:4px}
+  header .fila{margin:0}
+  #fila1{flex:1}
+  #inv{margin-top:0;flex-wrap:nowrap}
+  .slot small{display:none}
+  #mision{font-size:12px}
+  #controles{position:absolute;left:0;right:0;bottom:0;background:none;pointer-events:none;align-items:flex-end}
+  #controles>*{pointer-events:auto}
+  #cruz{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,48px)}
+  #acciones{flex:0 0 140px;flex-direction:column;margin-left:auto}
+  #teclas{display:none}
+}
+.velo{position:fixed;inset:0;background:#0b2638b8;display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}
+.caja{background:#fff8e6;border:4px solid #e8b64c;border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:100%;overflow:auto;text-align:center}
+.caja h1{font-size:24px;line-height:1.15;margin-bottom:8px}
+.caja h2{font-size:21px;margin-bottom:8px}
+.caja p{font-size:15px;line-height:1.4;margin:8px 0}
+.caja ul{text-align:left;font-size:14px;line-height:1.45;margin:10px 0 4px 18px}
+.grande{display:block;width:100%;margin-top:10px;padding:13px;border-radius:14px;font-weight:900;font-size:17px;background:#8ee36b;box-shadow:0 4px 0 #3f8a2a}
+.gris{background:#e8e4d8;box-shadow:0 4px 0 #aaa38d}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="fila" id="fila1">
+      <div id="mision" role="status"></div>
+      <button class="mini" id="bSonido" aria-label="Activar o quitar sonido">♪</button>
+      <button class="mini" id="bAyuda" aria-label="Cómo jugar">?</button>
+      <button class="mini" id="bReiniciar" aria-label="Empezar de nuevo">↺</button>
+    </div>
+    <div class="fila" id="inv">
+      <button class="slot" data-b="madera" title="Elegir madera (1)"><span class="cubo madera"></span><small>Madera</small><span id="n-madera">0</span></button>
+      <button class="slot" data-b="piedra" title="Elegir piedra (2)"><span class="cubo piedra"></span><small>Piedra</small><span id="n-piedra">0</span></button>
+      <button class="slot" data-b="luz" title="Elegir bloque de luz (3)" hidden><span class="cubo luz"></span><small>Luz</small><span>∞</span></button>
+      <div class="slot"><span class="cubo cristal"></span><small>Cristal</small><span id="n-cristal">0</span></div>
+      <div class="slot"><span class="cubo estrella"></span><small>Estrellas</small><span id="n-estrellas">0/3</span></div>
+    </div>
+  </header>
+
+  <div id="escena">
+    <canvas id="c" aria-label="Isla del juego"></canvas>
+    <div id="aviso" aria-live="polite"></div>
+  </div>
+
+  <div id="controles">
+    <div id="cruz">
+      <button data-d="up" aria-label="Arriba">▲</button>
+      <button data-d="left" aria-label="Izquierda">◀</button>
+      <button data-d="down" aria-label="Abajo">▼</button>
+      <button data-d="right" aria-label="Derecha">▶</button>
+    </div>
+    <div id="teclas">
+      Mover: <kbd>W A S D</kbd> o flechas · también haz clic en la isla<br>
+      Recoger: <kbd>E</kbd> o espacio · Construir: <kbd>Q</kbd> · Bloque: <kbd>1</kbd> <kbd>2</kbd>
+    </div>
+    <div id="acciones">
+      <button id="recoger">Recoger</button>
+      <button id="construir">Construir</button>
+    </div>
+  </div>
+</div>
+
+<div class="velo" id="vInicio">
+  <div class="caja">
+    <h1>Isla de Bloques<br>El Faro Perdido</h1>
+    <p>El faro se apagó y los barcos no encuentran el camino. ¡Ayuda a <b>Nilo</b> a repararlo!</p>
+    <ul>
+      <li>Camina hacia un árbol o una roca y toca <b>Recoger</b> varias veces.</li>
+      <li>Toca <b>Construir</b> mirando al agua para hacer un <b>puente</b>.</li>
+      <li>Los <b>cristales</b> están en la otra isla.</li>
+      <li>Lleva todo al faro. Extra: busca las <b>3 estrellas</b>.</li>
+      <li>También puedes tocar un lugar de la isla para ir solo.</li>
+    </ul>
+    <button class="grande" id="bJugar">¡Jugar!</button>
+  </div>
+</div>
+
+<div class="velo" id="vReiniciar" hidden>
+  <div class="caja">
+    <h2>¿Empezar de nuevo?</h2>
+    <p>Se borrará tu isla: bloques, recursos y estrellas.</p>
+    <button class="grande gris" id="bNo">No, seguir jugando</button>
+    <button class="grande" id="bSi">Sí, reiniciar</button>
+  </div>
+</div>
+
+<div class="velo" id="vGanar" hidden>
+  <div class="caja">
+    <h2>¡El faro volvió a brillar! 🎉</h2>
+    <p id="textoGanar"></p>
+    <p>Desbloqueaste el <b>Modo libre</b> con bloques de <b>luz</b> sin límite. ¡Construye lo que quieras!</p>
+    <button class="grande" id="bLibre">Seguir en modo libre</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ---------- Mapa ---------- */
+// ~ agua  , arena  . pasto  T árbol  R roca  C cristal  F faro  S estrella  f flor  P inicio
+const MAPA = [
+  "~~~~~~~~~~~~~~~~~~~~~~",
+  "~~,,,,~~~~~~~~~~~~~~~~",
+  "~~,S.,~~~~~~~~~~~~~~~~",
+  "~~,,,,~~~~~~~~,,,,,~~~",
+  "~~~~~~~~~~~~~,,C.R,,~~",
+  "~~,,,,,,,,~~~,..f..,~~",
+  "~,T.T..R.,,~~,C...C,~~",
+  "~,.T...f..,~~,..T.S,~~",
+  "~,T....P...,~~,,...,~~",
+  "~,.R.......,~~~,,,,~~~",
+  "~,T..f..FF.,~~~~~~~~~~",
+  "~,,T....FF.R,~~~~~~~~~",
+  "~~,S.T.......,~~~~~~~~",
+  "~~,,R.T.f.T.R,~~~~~~~~",
+  "~~~,,,,,,,,,,,~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~"
+];
+const COLS = MAPA[0].length, FILAS = MAPA.length;
+const META = {piedra:8, madera:8, cristal:3};
+const RECURSO = {
+  T:{dar:'madera', n:2, golpes:3, vuelve:30, nombre:'árbol'},
+  R:{dar:'piedra', n:2, golpes:3, vuelve:30, nombre:'roca'},
+  C:{dar:'cristal', n:1, golpes:3, vuelve:45, nombre:'cristal'}
+};
+const DIRS = {up:[0,-1], down:[0,1], left:[-1,0], right:[1,0]};
+const CLAVE = 'isla-bloques-faro-v1';
+const PASO = 0.16;
+
+/* ---------- Estado ---------- */
+let S, andando = null, ruta = [], alLlegar = null, sacudida = null, particulas = [], reloj = 0;
+let pausado = true, esperaAccion = 0;
+const teclasDir = [];        // direcciones mantenidas (teclado o botones)
+let accionMantenida = null;
+
+function nuevoEstado(){
+  const s = {suelo:[], obj:[], inv:{madera:0, piedra:0, cristal:0}, dado:{madera:0, piedra:0, cristal:0},
+             x:7, y:8, dir:'down', estrellas:0, ganado:false, sel:'madera', regresan:[]};
+  for(let y=0;y<FILAS;y++){
+    s.suelo.push([]); s.obj.push([]);
+    for(let x=0;x<COLS;x++){
+      const ch = MAPA[y][x] || '~';
+      s.suelo[y][x] = ch==='~' ? 'agua' : (ch===',' ? 'arena' : 'pasto');
+      let o = null;
+      if('TRCSFf'.includes(ch)) o = {t:ch, g:0};
+      s.obj[y][x] = o;
+      if(ch==='P'){ s.x=x; s.y=y; }
+    }
+  }
+  return s;
+}
+function guardar(){
+  try{ localStorage.setItem(CLAVE, JSON.stringify(S)); }catch(e){}
+}
+function cargar(){
+  try{
+    const s = JSON.parse(localStorage.getItem(CLAVE));
+    if(s && s.obj && s.obj.length===FILAS && s.suelo.length===FILAS && s.inv && s.dado) return s;
+  }catch(e){}
+  return null;
+}
+
+/* ---------- Utilidades del mapa ---------- */
+const dentro = (x,y) => x>=0 && y>=0 && x<COLS && y<FILAS;
+const obj = (x,y) => dentro(x,y) ? S.obj[y][x] : null;
+const esAgua = (x,y) => !dentro(x,y) || S.suelo[y][x]==='agua';
+function transitable(x,y){
+  if(!dentro(x,y)) return false;
+  const o = obj(x,y);
+  if(o && (o.t==='S' || o.t==='f' || o.t==='P')) return true;
+  if(o && o.t==='puente') return true;
+  return !o && S.suelo[y][x]!=='agua';
+}
+const frente = () => [S.x+DIRS[S.dir][0], S.y+DIRS[S.dir][1]];
+
+/* ---------- Sonido (generado, sin archivos) ---------- */
+let audio = null, conSonido = true;
+function sonido(f, dur=0.09, tipo='square', desliz=0, retraso=0){
+  if(!conSonido) return;
+  try{
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if(audio.state==='suspended') audio.resume();
+    const t = audio.currentTime + retraso, o = audio.createOscillator(), g = audio.createGain();
+    o.type = tipo; o.frequency.setValueAtTime(f,t);
+    if(desliz) o.frequency.linearRampToValueAtTime(f+desliz, t+dur);
+    g.gain.setValueAtTime(0.06,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+
+/* ---------- Interfaz ---------- */
+const $ = id => document.getElementById(id);
+let avisoT = null;
+function aviso(texto){
+  const a = $('aviso');
+  a.textContent = texto; a.classList.add('ver');
+  clearTimeout(avisoT); avisoT = setTimeout(()=>a.classList.remove('ver'), 2400);
+}
+function falta(k){ return Math.max(0, META[k]-S.dado[k]); }
+function textoMision(){
+  if(S.ganado) return 'Modo libre: construye lo que quieras. Estrellas: '+S.estrellas+'/3';
+  const listo = ['piedra','madera','cristal'].some(k => falta(k)>0 && S.inv[k]>=falta(k));
+  const resumen = 'Faro: piedra '+S.dado.piedra+'/8 · madera '+S.dado.madera+'/8 · cristal '+S.dado.cristal+'/3';
+  let pista;
+  const puente = S.obj.some((f,y)=>f.some((o,x)=>o && o.t==='puente' && x>=11));
+  if(listo) pista = '¡Ve al faro y toca Reparar!';
+  else if(falta('madera') > S.inv.madera) pista = 'Junta madera de los árboles.';
+  else if(falta('piedra') > S.inv.piedra) pista = 'Junta piedra de las rocas.';
+  else if(!puente) pista = 'Haz un puente hacia los cristales (al este).';
+  else pista = 'Cruza el puente y junta cristales.';
+  return pista+'\n'+resumen;
+}
+function actualizarHUD(){
+  for(const k in S.inv) $('n-'+k).textContent = S.inv[k];
+  $('n-estrellas').textContent = S.estrellas+'/3';
+  document.querySelector('[data-b=luz]').hidden = !S.ganado;
+  document.querySelectorAll('button.slot').forEach(b=>{
+    b.classList.toggle('sel', b.dataset.b===S.sel);
+    b.setAttribute('aria-pressed', b.dataset.b===S.sel);
+  });
+  const m = $('mision'); m.style.whiteSpace = 'pre-line'; m.textContent = textoMision();
+  const a = accionPosible();
+  $('recoger').textContent = a.tipo==='faro' ? 'Reparar faro' : (a.tipo==='quitar' ? 'Quitar bloque' : 'Recoger');
+  $('construir').textContent = esAgua(...frente()) && !obj(...frente()) ? 'Hacer puente' : 'Construir';
+}
+
+/* ---------- Acciones ---------- */
+function accionPosible(){
+  const [fx,fy] = frente(), o = obj(fx,fy);
+  if(o && RECURSO[o.t]) return {tipo:'golpe', x:fx, y:fy};
+  if(o && o.t==='bloque') return {tipo:'quitar', x:fx, y:fy};
+  if(o && o.t==='F') return {tipo:'faro'};
+  for(const d in DIRS){
+    const x = S.x+DIRS[d][0], y = S.y+DIRS[d][1], v = obj(x,y);
+    if(v && RECURSO[v.t]) return {tipo:'golpe', x, y, dir:d};
+  }
+  if(o && o.t==='puente') return {tipo:'quitar', x:fx, y:fy};
+  for(const d in DIRS){
+    const v = obj(S.x+DIRS[d][0], S.y+DIRS[d][1]);
+    if(v && v.t==='F') return {tipo:'faro', dir:d};
+  }
+  return {tipo:'nada'};
+}
+function recoger(){
+  if(andando) return;
+  const a = accionPosible();
+  if(a.dir) S.dir = a.dir;
+  if(a.tipo==='golpe'){
+    const o = obj(a.x,a.y), r = RECURSO[o.t];
+    o.g++; sacudida = {x:a.x, y:a.y, t:0.18};
+    chispas(a.x,a.y, r.dar, 6);
+    sonido(o.t==='C'?880:(o.t==='R'?150:220), 0.08, o.t==='C'?'triangle':'square');
+    if(o.g>=r.golpes){
+      S.obj[a.y][a.x] = null;
+      S.regresan.push({x:a.x, y:a.y, t:o.t, s:r.vuelve});
+      S.inv[r.dar] += r.n;
+      chispas(a.x,a.y, r.dar, 16);
+      aviso('+'+r.n+' '+r.dar+' ✔');
+      sonido(523,0.1,'triangle'); sonido(784,0.14,'triangle',0,0.09);
+    } else aviso('¡'+r.nombre[0].toUpperCase()+r.nombre.slice(1)+'! Faltan '+(r.golpes-o.g)+' golpes');
+  } else if(a.tipo==='quitar'){
+    const o = obj(a.x,a.y);
+    S.obj[a.y][a.x] = null;
+    if(o.m!=='luz') S.inv[o.m]++;
+    chispas(a.x,a.y,o.m,10); sonido(330,0.1,'square',-150);
+    aviso('Bloque de '+o.m+' guardado');
+  } else if(a.tipo==='faro') reparar();
+  else aviso('Acércate a un árbol, roca o cristal');
+  actualizarHUD(); guardar();
+}
+function reparar(){
+  if(S.ganado){ aviso('El faro ya brilla. ¡Qué bonito!'); return; }
+  const entregado = [];
+  for(const k in META){
+    const n = Math.min(falta(k), S.inv[k]);
+    if(n>0){ S.inv[k]-=n; S.dado[k]+=n; entregado.push(n+' '+k); }
+  }
+  if(!entregado.length){
+    const f = Object.keys(META).filter(k=>falta(k)).map(k=>falta(k)+' '+k);
+    aviso('Al faro le falta: '+f.join(', '));
+    sonido(180,0.15);
+    return;
+  }
+  chispas(8.5,10,'luz',30);
+  [440,554,659].forEach((f,i)=>sonido(f,0.15,'triangle',0,i*0.1));
+  if(Object.keys(META).every(k=>!falta(k))){
+    S.ganado = true;
+    [523,659,784,1047,784,1047].forEach((f,i)=>sonido(f,0.22,'triangle',0,0.35+i*0.15));
+    chispas(8.5,9,'cristal',60);
+    $('textoGanar').textContent = 'Los barcos ya encuentran el camino. Estrellas encontradas: '+S.estrellas+' de 3.';
+    setTimeout(()=>abrir('vGanar'), 1300);
+  } else aviso('Entregaste '+entregado.join(' y ')+' al faro');
+}
+function construir(){
+  if(andando) return;
+  const [x,y] = frente(), o = obj(x,y), m = S.sel;
+  if(!dentro(x,y)){ aviso('Ahí termina el mapa'); return; }
+  if(o && o.t!=='f'){ aviso('Ese espacio está ocupado'); sonido(160); return; }
+  if(m!=='luz' && S.inv[m]<=0){
+    const otro = m==='madera'?'piedra':'madera';
+    if(S.inv[otro]>0){ S.sel = otro; aviso('No queda '+m+': cambié a '+otro+'. Toca otra vez.'); }
+    else aviso('Primero recoge madera o piedra');
+    sonido(160); actualizarHUD(); return;
+  }
+  if(m!=='luz') S.inv[m]--;
+  const enAgua = S.suelo[y][x]==='agua';
+  S.obj[y][x] = {t: enAgua?'puente':'bloque', m};
+  chispas(x,y,m,8); sonido(enAgua?300:260, 0.1, 'square', 120);
+  if(enAgua) aviso('¡Puente! Camina encima');
+  actualizarHUD(); guardar();
+}
+
+/* ---------- Movimiento ---------- */
+function intentarPaso(d){
+  if(andando) return false;
+  S.dir = d;
+  const x = S.x+DIRS[d][0], y = S.y+DIRS[d][1];
+  if(!transitable(x,y)){ actualizarHUD(); return false; }
+  andando = {dx:S.x, dy:S.y, p:0};
+  S.x = x; S.y = y;
+  return true;
+}
+function llegar(){
+  andando = null;
+  const o = obj(S.x,S.y);
+  if(o && o.t==='S'){
+    S.obj[S.y][S.x] = null; S.estrellas++;
+    chispas(S.x,S.y,'luz',24);
+    aviso('¡Estrella! '+S.estrellas+' de 3');
+    [784,988,1319].forEach((f,i)=>sonido(f,0.14,'triangle',0,i*0.08));
+  }
+  actualizarHUD(); guardar();
+}
+// Camino más corto hasta una casilla (o hasta quedar junto a ella)
+function buscarRuta(tx,ty,junto){
+  const meta = (x,y) => junto ? Math.abs(x-tx)+Math.abs(y-ty)===1 : (x===tx && y===ty);
+  const previo = new Map([[S.x+','+S.y, null]]), cola = [[S.x,S.y]];
+  while(cola.length){
+    const [x,y] = cola.shift();
+    if(meta(x,y)){
+      const pasos = []; let k = x+','+y;
+      while(previo.get(k)){ const p = previo.get(k); pasos.unshift(p.d); k = p.k; }
+      return {pasos, x, y};
+    }
+    for(const d in DIRS){
+      const nx = x+DIRS[d][0], ny = y+DIRS[d][1], k = nx+','+ny;
+      if(!previo.has(k) && transitable(nx,ny)){ previo.set(k,{k:x+','+y, d}); cola.push([nx,ny]); }
+    }
+  }
+  return null;
+}
+function mirarA(x,y){
+  for(const d in DIRS) if(S.x+DIRS[d][0]===x && S.y+DIRS[d][1]===y) S.dir = d;
+}
+function tocar(x,y,derecho){
+  if(!dentro(x,y) || pausado) return;
+  ruta = []; alLlegar = null;
+  const o = obj(x,y);
+  const junto = Math.abs(x-S.x)+Math.abs(y-S.y)===1;
+  if(derecho){
+    if(junto && !andando){ mirarA(x,y); construir(); } else aviso('Construye en una casilla junto a Nilo');
+    return;
+  }
+  if(junto && !andando && !o && esAgua(x,y)){ mirarA(x,y); construir(); return; }
+  const usable = o && (RECURSO[o.t] || o.t==='bloque' || o.t==='F');
+  const r = buscarRuta(x,y, !transitable(x,y));
+  if(!r){ aviso('Todavía no hay camino hasta ahí. ¿Y un puente?'); return; }
+  ruta = r.pasos;
+  if(usable) alLlegar = ()=>{ mirarA(x,y); recoger(); };
+  else if(!transitable(x,y)) alLlegar = ()=>{ mirarA(x,y); actualizarHUD(); };
+}
+
+/* ---------- Dibujo ---------- */
+const cv = $('c'), ctx = cv.getContext('2d');
+let W=0, H=0, T=48, TH=36, D=20, camX=0, camY=0;
+const COLORES = {madera:'#c98a4b', piedra:'#9aa6b4', cristal:'#53e0f0', luz:'#ffe45c'};
+function medir(){
+  const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio||1, 2);
+  W = r.width; H = r.height;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  T = Math.round(Math.max(32, Math.min(64, Math.min(W/9.5, H/8))));
+  TH = Math.round(T*0.76); D = Math.round(T*0.42);
+}
+function posJugador(){
+  if(!andando) return [S.x,S.y];
+  const p = andando.p;
+  return [andando.dx+(S.x-andando.dx)*p, andando.dy+(S.y-andando.dy)*p];
+}
+const sx = x => Math.round(W/2 + (x-camX)*T);
+const sy = y => Math.round(H/2 + (y-camY)*TH);
+function rect(x,y,w,h,c){ ctx.fillStyle=c; ctx.fillRect(x,y,w,h); }
+function cubo(x,y,w,h,alto,cima,cara){
+  // x,y = esquina de la base; el cubo se levanta "alto" píxeles
+  rect(x, y+h-alto, w, alto, cara);
+  rect(x, y-alto, w, h, cima);
+  rect(x, y-alto, w, 2, 'rgba(255,255,255,.35)');
+  ctx.strokeStyle='rgba(0,0,0,.22)'; ctx.lineWidth=1;
+  ctx.strokeRect(x+.5, y-alto+.5, w-1, h+alto-1);
+}
+function sombra(cx,cy,rx){
+  ctx.fillStyle='rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(cx,cy,rx,rx*.42,0,0,7); ctx.fill();
+}
+function estrella(cx,cy,r){
+  ctx.beginPath();
+  for(let i=0;i<10;i++){
+    const a = -Math.PI/2 + i*Math.PI/5, q = i%2 ? r*.45 : r;
+    ctx.lineTo(cx+Math.cos(a)*q, cy+Math.sin(a)*q);
+  }
+  ctx.closePath(); ctx.fillStyle='#ffd23f'; ctx.fill();
+  ctx.strokeStyle='#b7791f'; ctx.lineWidth=2; ctx.stroke();
+}
+function dibujarSuelo(x,y){
+  const px=sx(x), py=sy(y), tipo=S.suelo[y][x];
+  if(tipo==='agua'){
+    const o = S.obj[y][x];
+    if(o && o.t==='puente'){
+      if(o.m==='luz') cubo(px+1,py+2,T-2,TH-4,5,'#ffe45c','#d9a514');
+      else cubo(px+1,py+2,T-2,TH-4,5,COLORES[o.m], o.m==='madera'?'#8a5a2c':'#66727f');
+      ctx.strokeStyle='rgba(0,0,0,.25)';
+      for(let i=1;i<3;i++){ ctx.beginPath(); ctx.moveTo(px+3,py+i*TH/3-4); ctx.lineTo(px+T-3,py+i*TH/3-4); ctx.stroke(); }
+    }
+    return;
+  }
+  const par = (x+y)%2;
+  const cima = tipo==='arena' ? (par?'#f6d98b':'#f9e09a') : (par?'#72cf52':'#7cd95b');
+  if(esAgua(x,y+1)){
+    rect(px,py+TH,T,D*.6, tipo==='arena'?'#c79c52':'#9a6638');
+    rect(px,py+TH+D*.6,T,3,'rgba(255,255,255,.55)');
+  }
+  rect(px,py,T,TH,cima);
+  const h = (x*37+y*91)%7;
+  ctx.fillStyle = tipo==='arena' ? '#e0bd6d' : '#5bb43f';
+  ctx.fillRect(px+T*(.15+h*.08), py+TH*(.2+(h%3)*.22), 3, 3);
+  ctx.fillRect(px+T*(.75-h*.05), py+TH*(.65-(h%4)*.12), 3, 3);
+}
+function dibujarObjeto(o,x,y,t){
+  let px=sx(x), py=sy(y);
+  if(sacudida && sacudida.x===x && sacudida.y===y) px += Math.sin(sacudida.t*90)*3;
+  const cx=px+T/2, base=py+TH*.8;
+  if(o.t==='T'){
+    sombra(cx,base,T*.36);
+    cubo(cx-T*.1, base-TH*.15, T*.2, TH*.18, T*.45, '#b9804a','#85542c');
+    cubo(px+T*.08, py+TH*.05-T*.25, T*.84, TH*.55, T*.32, '#3fae4a','#2b8238');
+    cubo(px+T*.22, py-T*.54, T*.56, TH*.4, T*.26, '#57c85a','#359a42');
+    if((x+y)%3===0){ rect(cx-T*.25,py-T*.15,5,5,'#ff5b5b'); rect(cx+T*.18,py-T*.05,5,5,'#ff5b5b'); }
+  } else if(o.t==='R'){
+    sombra(cx,base,T*.4);
+    cubo(px+T*.1, py+TH*.35, T*.58, TH*.45, T*.3, '#b7c2ce','#7d8997');
+    cubo(px+T*.48, py+TH*.55, T*.42, TH*.3, T*.2, '#a5b0bd','#6d7987');
+  } else if(o.t==='C'){
+    sombra(cx,base,T*.34);
+    const b = Math.sin(t*3+x)*2;
+    [[-.2,.45,.18],[.04,.75,.22],[.26,.38,.16]].forEach(([dx,alto,an])=>{
+      const gx=cx+dx*T, a=alto*T, w=an*T/2;
+      ctx.beginPath(); ctx.moveTo(gx-w,base); ctx.lineTo(gx-w,base-a*.7); ctx.lineTo(gx,base-a+b); ctx.lineTo(gx,base); ctx.fillStyle='#8ff3fb'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(gx+w,base); ctx.lineTo(gx+w,base-a*.7); ctx.lineTo(gx,base-a+b); ctx.lineTo(gx,base); ctx.fillStyle='#2bbbd6'; ctx.fill();
+    });
+    if(Math.sin(t*4+x*2+y)>.6) rect(cx+T*.08, base-T*.6, 4,4,'#fff');
+  } else if(o.t==='bloque'){
+    if(o.m==='luz'){
+      ctx.fillStyle='rgba(255,228,92,.28)'; ctx.beginPath(); ctx.arc(cx,py+TH*.2,T*.75,0,7); ctx.fill();
+      cubo(px+2,py+2,T-4,TH-4,D,'#fff19a','#f2bd25');
+    } else if(o.m==='madera'){
+      cubo(px+2,py+2,T-4,TH-4,D,'#dca266','#a56b35');
+      rect(px+4,py+TH-D*.55,T-8,2,'#7d4d22');
+    } else {
+      cubo(px+2,py+2,T-4,TH-4,D,'#b7c2ce','#7d8997');
+      rect(px+4,py+TH-D*.55,T-8,2,'#5d6875'); rect(cx,py+TH-D+1,2,D*.4,'#5d6875');
+    }
+  } else if(o.t==='S'){
+    sombra(cx,base,T*.2);
+    estrella(cx, py+TH*.35+Math.sin(t*3)*4, T*.27);
+  } else if(o.t==='f'){
+    [[.3,.55,'#ff6fa5'],[.66,.35,'#fff'],[.6,.75,'#ff9f1c']].forEach(([a,b,c])=>{
+      rect(px+T*a+2,py+TH*b,2,7,'#3c8f2f'); rect(px+T*a,py+TH*b-3,6,6,c);
+    });
+  }
+}
+function dibujarFaro(t){
+  const x0=sx(8), y0=sy(10), w=T*2, h=TH*2;
+  const okP=!falta('piedra'), okM=!falta('madera'), okC=!falta('cristal');
+  sombra(x0+w/2, y0+h*.85, T*1.1);
+  cubo(x0+T*.08, y0+TH*.35, w-T*.16, h-TH*.55, T*.45, okP?'#c3ced9':'#8d8a80', okP?'#8793a1':'#6b675e');
+  const bx=x0+T*.4, bw=w-T*.8;
+  let base = y0+TH*.6 - T*.45;
+  for(let i=0;i<4;i++){
+    const an = bw - i*T*.08, ax = bx+i*T*.04, rojo = i%2===0;
+    const cima = okM ? (rojo?'#ff7564':'#fffdf3') : (rojo?'#a58f7a':'#bcb3a3');
+    const cara = okM ? (rojo?'#dd4335':'#ddd8c8') : (rojo?'#7f6b58':'#938a7a');
+    cubo(ax, base+TH*.1, an, TH*.55, T*.42, cima, cara);
+    base -= T*.42;
+  }
+  rect(x0+w/2-T*.16, y0+TH*1.25-T*.45, T*.32, T*.42, '#5a3b22');   // puerta
+  if(!okM){ ctx.strokeStyle='#4a4036'; ctx.lineWidth=3; ctx.beginPath();
+    ctx.moveTo(x0+w*.62,base+T*.5); ctx.lineTo(x0+w*.52,base+T*.8); ctx.lineTo(x0+w*.6,base+T*1.1); ctx.stroke(); }
+  const ly = base+TH*.15;
+  cubo(x0+w/2-T*.36, ly, T*.72, TH*.4, T*.36, S.ganado?'#fff7b0':(okC?'#8ff3fb':'#4c5a68'), S.ganado?'#ffd23f':(okC?'#2bbbd6':'#2f3a45'));
+  cubo(x0+w/2-T*.44, ly-T*.36, T*.88, TH*.45, T*.16, '#e2574a','#a8362c');
+  if(!S.ganado){
+    const txt = 'FARO';
+    ctx.font = '900 '+Math.round(T*.26)+'px system-ui'; ctx.textAlign='center';
+    ctx.fillStyle='rgba(23,50,74,.85)'; ctx.fillRect(x0+w/2-T*.45, ly-T*1.05, T*.9, T*.34);
+    ctx.fillStyle='#fff'; ctx.fillText(txt, x0+w/2, ly-T*.79);
+  }
+  return [x0+w/2, ly-T*.15];
+}
+function dibujarJugador(t){
+  const [x,y] = posJugador(), px=sx(x), py=sy(y), cx=px+T/2, base=py+TH*.8;
+  const salto = andando ? Math.sin(andando.p*Math.PI)*T*.12 : Math.sin(t*3)*1;
+  const b = base-salto, u=T/32;
+  sombra(cx,base,T*.28);
+  const paso = andando ? (andando.p<.5?2:-2)*u : 0;
+  rect(cx-7*u, b-6*u+Math.min(0,paso), 5*u, 6*u, '#33446b');
+  rect(cx+2*u, b-6*u+Math.min(0,-paso), 5*u, 6*u, '#33446b');
+  cubo(cx-9*u, b-10*u, 18*u, 5*u, 9*u, '#ff9a3c','#f07818');          // chaleco naranja
+  if(S.dir==='up') cubo(cx-6*u, b-10*u, 12*u, 3*u, 8*u, '#9a6ad6','#7446b0');  // mochila
+  cubo(cx-10*u, b-22*u, 20*u, 7*u, 11*u, '#f4c08e','#e5a873');       // cabeza
+  rect(cx-11*u, b-34*u, 22*u, 8*u, '#1fa59a');                         // gorro
+  rect(cx-3*u, b-39*u, 6*u, 5*u, '#ffd23f');                           // pompón
+  if(S.dir!=='up'){
+    const d = S.dir==='left' ? -3*u : S.dir==='right' ? 3*u : 0;
+    rect(cx-6*u+d, b-23*u, 3*u, 4*u, '#17324a');
+    rect(cx+3*u+d, b-23*u, 3*u, 4*u, '#17324a');
+    rect(cx-3*u+d, b-17*u, 6*u, 1.6*u, '#a5503c');
+  }
+}
+function dibujar(t){
+  const [jx,jy] = posJugador();
+  const margenX = W/2/T, margenY = H/2/TH;
+  camX = (COLS*T<=W) ? COLS/2 : Math.max(margenX, Math.min(COLS-margenX, jx+.5));
+  camY = ((FILAS+1)*TH<=H) ? FILAS/2 : Math.max(margenY-1, Math.min(FILAS-margenY+.5, jy+.5));
+  rect(0,0,W,H,'#2b9fd9');
+  // olas
+  ctx.fillStyle='rgba(255,255,255,.22)';
+  const x0 = Math.floor(camX-margenX)-1, x1 = Math.ceil(camX+margenX)+1;
+  const y0 = Math.floor(camY-margenY)-1, y1 = Math.ceil(camY+margenY)+2;
+  for(let y=y0;y<y1;y++) for(let x=x0;x<x1;x++){
+    if((x*7+y*13)%5===0) ctx.fillRect(sx(x)+Math.sin(t*1.6+x+y)*6+T*.2, sy(y)+TH*.5, T*.34, 3);
+  }
+  for(let y=0;y<FILAS;y++) for(let x=0;x<COLS;x++) dibujarSuelo(x,y);
+
+  // casilla de enfrente
+  if(!andando){
+    const [fx,fy] = frente();
+    ctx.lineWidth=3; ctx.strokeStyle='rgba(255,255,255,'+(.65+Math.sin(t*5)*.3)+')';
+    ctx.setLineDash([7,4]); ctx.strokeRect(sx(fx)+2, sy(fy)+2, T-4, TH-4); ctx.setLineDash([]);
+  }
+
+  let lampara = null;
+  const filaJugador = Math.round(jy);
+  for(let y=0;y<FILAS;y++){
+    for(let x=0;x<COLS;x++){
+      const o = S.obj[y][x];
+      if(o && o.t!=='F' && o.t!=='puente') dibujarObjeto(o,x,y,t);
+    }
+    if(y===11){
+      // el faro se vuelve transparente si Nilo está detrás, para no perderlo de vista
+      if(jx>7 && jx<10 && jy>6 && jy<10) ctx.globalAlpha = .45;
+      lampara = dibujarFaro(t);
+      ctx.globalAlpha = 1;
+    }
+    if(y===filaJugador) dibujarJugador(t);
+  }
+
+  if(S.ganado){
+    rect(0,0,W,H,'rgba(40,30,110,.16)');
+    const [lx,ly] = lampara;
+    for(const fase of [0, Math.PI]){
+      const a = t*.9+fase, largo = T*9;
+      ctx.fillStyle='rgba(255,240,140,.25)'; ctx.beginPath(); ctx.moveTo(lx,ly);
+      ctx.lineTo(lx+Math.cos(a-.13)*largo, ly+Math.sin(a-.13)*largo*.55);
+      ctx.lineTo(lx+Math.cos(a+.13)*largo, ly+Math.sin(a+.13)*largo*.55);
+      ctx.fill();
+    }
+  }
+  for(const p of particulas) rect(sx(p.x)+T/2+p.dx, sy(p.y)+TH/2+p.dy, 5,5, p.c);
+
+  // flecha hacia el faro cuando está fuera de pantalla
+  if(!S.ganado){
+    const fx=sx(9), fy=sy(10.5);
+    if(fx<0||fx>W||fy<0||fy>H){
+      const a = Math.atan2(fy-H/2, fx-W/2);
+      const ex = W/2+Math.cos(a)*(W/2-22), ey = H/2+Math.sin(a)*(H/2-22);
+      ctx.save(); ctx.translate(ex,ey); ctx.rotate(a);
+      ctx.fillStyle='#ffd23f'; ctx.strokeStyle='#17324a'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(14,0); ctx.lineTo(-10,-11); ctx.lineTo(-10,11); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+  }
+}
+function chispas(x,y,tipo,n){
+  for(let i=0;i<n;i++) particulas.push({x,y,dx:0,dy:0, vx:(Math.random()-.5)*160, vy:-40-Math.random()*140, t:.7, c:COLORES[tipo]||'#fff'});
+}
+
+/* ---------- Bucle ---------- */
+function paso(dt){
+  if(pausado) return;
+  if(andando){
+    andando.p += dt/PASO;
+    if(andando.p>=1) llegar();
+  }
+  if(!andando){
+    if(teclasDir.length){
+      ruta = []; alLlegar = null;
+      intentarPaso(teclasDir[teclasDir.length-1]);
+    } else if(ruta.length){
+      if(!intentarPaso(ruta.shift())){ ruta = []; alLlegar = null; }
+    } else if(alLlegar){
+      const f = alLlegar; alLlegar = null; f();
+    }
+  }
+  if(accionMantenida){
+    esperaAccion -= dt;
+    if(esperaAccion<=0 && !andando){ recoger(); esperaAccion = .32; }
+  }
+  // los árboles, rocas y cristales vuelven a crecer
+  for(let i=S.regresan.length-1;i>=0;i--){
+    const r = S.regresan[i];
+    r.s -= dt;
+    if(r.s<=0 && !S.obj[r.y][r.x] && !(S.x===r.x && S.y===r.y) && !(andando && andando.dx===r.x && andando.dy===r.y)){
+      S.obj[r.y][r.x] = {t:r.t, g:0}; S.regresan.splice(i,1); actualizarHUD(); guardar();
+    }
+  }
+}
+function efectos(dt){
+  if(sacudida && (sacudida.t-=dt)<=0) sacudida = null;
+  for(const p of particulas){ p.t-=dt; p.vy+=380*dt; p.dx+=p.vx*dt; p.dy+=p.vy*dt; }
+  particulas = particulas.filter(p=>p.t>0);
+}
+let antes = 0;
+function cuadro(ms){
+  const dt = Math.min(.05, (ms-antes)/1000 || 0); antes = ms; reloj += dt;
+  paso(dt); efectos(dt); dibujar(reloj);
+  requestAnimationFrame(cuadro);
+}
+
+/* ---------- Controles ---------- */
+function soltarTodo(){ teclasDir.length = 0; accionMantenida = null; }
+function abrir(id){ pausado = true; soltarTodo(); ruta=[]; alLlegar=null; $(id).hidden = false; $(id).querySelector('button').focus(); }
+function cerrar(id){ $(id).hidden = true; pausado = false; document.activeElement.blur(); }
+function presionarDir(d){
+  if(pausado) return;
+  soltarDir(d); teclasDir.push(d); ruta = []; alLlegar = null;
+  intentarPaso(d);
+}
+function soltarDir(d){ const i = teclasDir.indexOf(d); if(i>=0) teclasDir.splice(i,1); }
+function empezarRecoger(){ if(pausado) return; ruta=[]; alLlegar=null; accionMantenida = true; recoger(); esperaAccion = .32; }
+function pulsarConstruir(){ if(pausado) return; ruta=[]; alLlegar=null; construir(); }
+function elegir(m){ if(m==='luz' && !S.ganado) return; S.sel = m; actualizarHUD(); guardar(); }
+
+const TECLAS = {ArrowUp:'up', KeyW:'up', ArrowDown:'down', KeyS:'down', ArrowLeft:'left', KeyA:'left', ArrowRight:'right', KeyD:'right'};
+addEventListener('keydown', e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  if(pausado) return;
+  if(TECLAS[e.code]){ e.preventDefault(); if(!e.repeat) presionarDir(TECLAS[e.code]); }
+  else if(e.code==='KeyE'||e.code==='Space'){ e.preventDefault(); if(!e.repeat) empezarRecoger(); }
+  else if(e.code==='KeyQ'||e.code==='KeyF'){ if(!e.repeat) pulsarConstruir(); }
+  else if(e.code==='Digit1') elegir('madera');
+  else if(e.code==='Digit2') elegir('piedra');
+  else if(e.code==='Digit3') elegir('luz');
+});
+addEventListener('keyup', e=>{
+  if(TECLAS[e.code]) soltarDir(TECLAS[e.code]);
+  if(e.code==='KeyE'||e.code==='Space') accionMantenida = null;
+});
+addEventListener('blur', soltarTodo);
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ soltarTodo(); guardar(); } });
+addEventListener('contextmenu', e=>e.preventDefault());
+
+function mantener(boton, abajo, arriba){
+  boton.addEventListener('pointerdown', e=>{
+    e.preventDefault();
+    try{ boton.setPointerCapture(e.pointerId); }catch(_){}
+    abajo();
+  });
+  for(const ev of ['pointerup','pointercancel','lostpointercapture']) boton.addEventListener(ev, arriba);
+  // activación con teclado (Enter) sobre el botón enfocado
+  boton.addEventListener('click', e=>{ if(e.detail===0){ abajo(); arriba(); } });
+}
+document.querySelectorAll('#cruz button').forEach(b=>mantener(b, ()=>presionarDir(b.dataset.d), ()=>soltarDir(b.dataset.d)));
+mantener($('recoger'), empezarRecoger, ()=>{ accionMantenida = null; });
+mantener($('construir'), pulsarConstruir, ()=>{});
+document.querySelectorAll('button.slot').forEach(b=>b.addEventListener('click', ()=>{ elegir(b.dataset.b); b.blur(); }));
+
+cv.addEventListener('pointerdown', e=>{
+  e.preventDefault();
+  const r = cv.getBoundingClientRect(), mx = e.clientX-r.left, my = e.clientY-r.top;
+  const gx = (mx-W/2)/T+camX, gy = (my-H/2)/TH+camY;
+  const x = Math.floor(gx); let y = Math.floor(gy);
+  // árboles, cristales y faro sobresalen hacia arriba de su casilla
+  const abajo = obj(x,y+1);
+  if(!obj(x,y) && abajo && (abajo.t==='T'||abajo.t==='C'||abajo.t==='F') && !esAgua(x,y)) y++;
+  else if(!obj(x,y) && x>=8 && x<=9 && y>=7 && y<10) y = 10;
+  tocar(x,y, e.button===2);
+});
+
+$('bJugar').onclick = ()=>{ cerrar('vInicio'); sonido(523,.1,'triangle'); };
+$('bAyuda').onclick = ()=>{ $('bJugar').textContent = 'Seguir jugando'; abrir('vInicio'); };
+$('bReiniciar').onclick = ()=>abrir('vReiniciar');
+$('bNo').onclick = ()=>cerrar('vReiniciar');
+$('bSi').onclick = ()=>{
+  S = nuevoEstado(); andando=null; particulas=[]; sacudida=null; soltarTodo();
+  guardar(); actualizarHUD(); cerrar('vReiniciar'); aviso('¡Isla nueva!');
+};
+$('bLibre').onclick = ()=>{ cerrar('vGanar'); S.sel='luz'; actualizarHUD(); guardar(); };
+$('bSonido').onclick = e=>{
+  conSonido = !conSonido;
+  e.currentTarget.textContent = conSonido ? '♪' : '✕';
+  e.currentTarget.blur(); sonido(660,.08,'triangle');
+};
+
+/* ---------- Arranque ---------- */
+const guardado = cargar();
+S = guardado || nuevoEstado();
+if(guardado) $('bJugar').textContent = 'Continuar';
+new ResizeObserver(medir).observe($('escena'));
+medir(); actualizarHUD(); $('bJugar').focus();
+requestAnimationFrame(cuadro);
+</script>
+</body>
+</html>

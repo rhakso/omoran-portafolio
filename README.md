@@ -21,3 +21,4 @@ Mi portafolio personal
 ## Juegos personales
 
 - `juegos/islas-del-cielo/`: juego 3D para el sobrino de Oscar. `noindex` y sin enlaces desde el portafolio. Se genera en `OscarMoran/Videojuegos/Aventura3D/` (no editarlo aquí): copiar `dist/index.html` y `dist/LICENCIA-three.txt`.
+- `juegos/isla-de-bloques/`: primer juego (2D). Copia exacta de `OscarMoran/Videojuegos/IslaDeBloques/index.html`; el original no se modifica. El `noindex` de `/juegos/*` está en `_headers`.
