@@ -17,3 +17,7 @@ Mi portafolio personal
 ## Redirecciones
 
 - `_redirects` (en la raíz) son redirecciones de Cloudflare Pages. Si se mueve una página que ya se envió a un cliente, agregar ahí un 301 del enlace viejo al nuevo y no borrarlo.
+
+## Juegos personales
+
+- `juegos/islas-del-cielo/`: juego 3D para el sobrino de Oscar. `noindex` y sin enlaces desde el portafolio. Se genera en `OscarMoran/Videojuegos/Aventura3D/` (no editarlo aquí): copiar `dist/index.html` y `dist/LICENCIA-three.txt`.
